@@ -1,0 +1,165 @@
+extends Node
+## SceneRouter —— 场景切换、淡入淡出、暂停、菜单/地图流转（S0/S8）。
+
+const ZONES := {
+	"z1": "res://scenes/zones/z1_slope.tscn",
+	"z2": "res://scenes/zones/z2_moss.tscn",
+	"z3": "res://scenes/zones/z3_hollow.tscn",
+	"z4": "res://scenes/zones/z4_ridge.tscn",
+	"z5": "res://scenes/zones/z5_ford.tscn",
+	"z6": "res://scenes/zones/z6_grove.tscn",
+}
+
+var world_root: Node2D
+var ui_root: CanvasLayer
+var fade_rect: ColorRect
+var player: Node = null
+var current_zone: Node = null
+var _menu_screen: Control = null
+var _hud: CanvasLayer = null
+var _pause_menu: Control = null
+var _fading := false
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_setup_input()
+
+func _setup_input() -> void:
+	_add("move_up", [KEY_W, KEY_UP])
+	_add("move_down", [KEY_S, KEY_DOWN])
+	_add("move_left", [KEY_A, KEY_LEFT])
+	_add("move_right", [KEY_D, KEY_RIGHT])
+	_add("voice", [KEY_J])
+	_add("peck_pickup", [KEY_K])
+	_add("record", [KEY_L])
+	_add("slot_1", [KEY_1])
+	_add("slot_2", [KEY_2])
+	_add("slot_3", [KEY_3])
+	_add("map", [KEY_M])
+	_add("pause", [KEY_ESCAPE])
+	_add("advance", [KEY_SPACE, KEY_ENTER])
+
+func _add(name: String, keys: Array) -> void:
+	if not InputMap.has_action(name):
+		InputMap.add_action(name)
+	for k in keys:
+		var ev := InputEventKey.new()
+		ev.physical_keycode = int(k)
+		InputMap.action_add_event(name, ev)
+
+func bind_roots(world: Node2D, ui: CanvasLayer, fade: ColorRect) -> void:
+	world_root = world
+	ui_root = ui
+	fade_rect = fade
+
+func _fade(alpha: float, time_s: float, then: Callable = Callable()) -> void:
+	_fading = true
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	var t := fade_rect.create_tween()
+	t.tween_property(fade_rect, "color:a", alpha, time_s)
+	t.finished.connect(func() -> void:
+		_fading = false
+		if alpha <= 0.0:
+			fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if then.is_valid():
+			then.call()
+	)
+
+func boot_to_main_menu() -> void:
+	_clear_zone()
+	_setup_ui()
+	_show_main_menu()
+
+func start_new_game() -> void:
+	GameState.reset_run(true)
+	goto_zone(&"z1", &"spawn")
+
+func continue_game() -> void:
+	if GameState.load_game():
+		var z := GameState.zone_id
+		goto_zone(z if z != &"" else &"z1", GameState.last_spawn)
+	else:
+		start_new_game()
+
+func goto_zone(zone_id: StringName, spawn_id: StringName = &"spawn") -> void:
+	_fade(1.0, 0.3, func() -> void:
+		_clear_zone()
+		_hide_menu()
+		var path: String = ZONES.get(String(zone_id), "")
+		if path == "":
+			path = ZONES["z1"]
+		var scene: PackedScene = load(path)
+		current_zone = scene.instantiate()
+		world_root.add_child(current_zone)
+		_spawn_player(spawn_id)
+		GameState.zone_id = zone_id
+		GameState.last_spawn = spawn_id
+		GameState.save_game()
+		EventBus.zone_entered.emit(zone_id, spawn_id)
+		_fade(0.0, 0.3)
+	)
+
+func _spawn_player(spawn_id: StringName) -> void:
+	if player == null:
+		var pscene: PackedScene = load("res://scenes/actors/player.tscn")
+		player = pscene.instantiate()
+		world_root.add_child(player)
+		AudioDirector.set_listener(player as Node2D)
+	else:
+		world_root.add_child(player)
+		world_root.move_child(player, world_root.get_child_count() - 1)
+	var pos := Vector2(160, 600)
+	var marker: Node = current_zone.get_node_or_null("Spawns/" + String(spawn_id)) if current_zone else null
+	if marker == null and current_zone:
+		marker = current_zone.get_node_or_null("Spawns")
+	if marker != null:
+		pos = (marker as Node2D).global_position
+	(player as Node2D).global_position = pos
+
+func _clear_zone() -> void:
+	SoundField.clear_zone()
+	if current_zone != null and is_instance_valid(current_zone):
+		current_zone.queue_free()
+	current_zone = null
+
+func request_pause(on: bool) -> void:
+	if on:
+		if _pause_menu == null:
+			return
+		get_tree().paused = true
+		_pause_menu.visible = true
+		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("World"), -12.0)
+	else:
+		get_tree().paused = false
+		if _pause_menu != null:
+			_pause_menu.visible = false
+		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("World"), 0.0)
+
+func play_cutscene(cutscene_id: StringName) -> void:
+	# MVP：占位，直接忽略（过场由房间脚本用气泡实现）
+	EventBus.cutscene_requested.emit(cutscene_id)
+
+func play_ending(ending_id: StringName) -> void:
+	EventBus.ending_requested.emit(ending_id)
+
+func _setup_ui() -> void:
+	if _hud == null:
+		var hud_scene: PackedScene = load("res://scenes/ui/hud.tscn")
+		_hud = hud_scene.instantiate()
+		ui_root.add_child(_hud)
+	if _pause_menu == null:
+		var pm_scene: PackedScene = load("res://scenes/ui/pause_menu.tscn")
+		_pause_menu = pm_scene.instantiate()
+		_pause_menu.visible = false
+		ui_root.add_child(_pause_menu)
+
+func _show_main_menu() -> void:
+	if _menu_screen == null:
+		var m_scene: PackedScene = load("res://scenes/ui/main_menu.tscn")
+		_menu_screen = m_scene.instantiate()
+		ui_root.add_child(_menu_screen)
+	_menu_screen.visible = true
+
+func _hide_menu() -> void:
+	if _menu_screen != null:
+		_menu_screen.visible = false

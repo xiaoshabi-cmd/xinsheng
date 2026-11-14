@@ -1,0 +1,31 @@
+; Engine configuration file.
+; 心声都已变历史 —— Godot 4 工程
+; 契约文件（T0 冻结）：autoload、窗口、渲染在此；输入映射与音频总线在代码中构建。
+
+config_version=5
+
+[application]
+
+config/name="心声都已变历史"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+EventBus="*res://autoload/event_bus.gd"
+GameState="*res://autoload/game_state.gd"
+SoundField="*res://autoload/sound_field.gd"
+AudioDirector="*res://autoload/audio_director.gd"
+SceneRouter="*res://autoload/scene_router.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

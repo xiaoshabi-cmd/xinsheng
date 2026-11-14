@@ -1,0 +1,53 @@
+extends Node
+## headless 冒烟测试：autoload 存在性、声事件逻辑、资源与场景加载。
+
+func _ready() -> void:
+	var fails := _basic_checks()
+	# 延迟一帧，实际把一个房间挂进树里跑一次 _ready 接线
+	call_deferred("_deferred_zone_check", fails)
+
+func _basic_checks() -> Array:
+	var fails: Array = []
+	for a in ["EventBus", "GameState", "AudioDirector", "SoundField", "SceneRouter"]:
+		if get_node_or_null("/root/" + a) == null:
+			fails.append("autoload:" + a)
+
+	var ev := SoundEvent.new(&"DRUM", 0.7, Vector2.ZERO, 220.0)
+	SoundField.register_event(ev)
+	if SoundField.last_match(&"DRUM", Vector2.ZERO, 240.0, 0.4, 1.0) == null:
+		fails.append("last_match")
+
+	if load("res://resources/fonts/ui_sc.otf") == null:
+		fails.append("font")
+	if load("res://resources/audio/sfx/sfx_drum_peck.wav") == null:
+		fails.append("wav")
+
+	for z in ["z1_slope", "z2_moss", "z3_hollow", "player"]:
+		var path := "res://scenes/zones/%s.tscn" % z if z != "player" else "res://scenes/actors/player.tscn"
+		var scene: PackedScene = load(path)
+		if scene == null:
+			fails.append("load:" + z)
+			continue
+		var node: Node = scene.instantiate()
+		if node == null:
+			fails.append("instantiate:" + z)
+		else:
+			node.free()
+	return fails
+
+func _deferred_zone_check(fails: Array) -> void:
+	var scene: PackedScene = load("res://scenes/zones/z1_slope.tscn")
+	if scene:
+		var z: Node = scene.instantiate()
+		get_tree().root.add_child(z)
+		await get_tree().process_frame
+		if not is_instance_valid(z):
+			fails.append("zone_ready")
+	_finish(fails)
+
+func _finish(fails: Array) -> void:
+	if fails.is_empty():
+		print("SMOKE OK")
+	else:
+		print("SMOKE FAIL:", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)

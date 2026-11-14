@@ -1,0 +1,123 @@
+class_name PuzzleNode
+extends Node2D
+## 共鸣节点：声纹 + 强度 + 收听半径 + 时序窗口的通用判定（S6）。
+## 门类机关额外带一个 StaticBody2D 阻挡体，开启后移除。
+
+@export var def: PuzzleNodeDef
+@export var label := ""
+@export var color: Color = Color("#6FD3A8")
+@export var barrier: bool = false
+@export var barrier_size: Vector2 = Vector2(96, 128)
+@export var barrier_offset: Vector2 = Vector2.ZERO
+@export var show_hint_radius := true
+
+var _active := true
+var _satisfied: Array[StringName] = []
+var _first_match_usec := 0
+var _body: StaticBody2D = null
+var _visual: Sprite2D = null
+var _open_tween: Tween = null
+
+func _ready() -> void:
+	add_to_group("puzzle")
+	if def == null:
+		def = PuzzleNodeDef.new()
+	_visual = Placeholders.sprite(color, Vector2(48, 48) if not barrier else barrier_size)
+	_visual.modulate = Color(1, 1, 1, 0.9)
+	add_child(_visual)
+	if barrier:
+		_body = StaticBody2D.new()
+		var cs := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = barrier_size
+		cs.shape = shape
+		cs.position = barrier_offset
+		_body.add_child(cs)
+		add_child(_body)
+	EventBus.sound_emitted.connect(_on_sound)
+
+func is_open() -> bool:
+	return not _active
+
+func force_open() -> void:
+	if _active:
+		_open()
+
+func _on_sound(ev: SoundEvent) -> void:
+	if not _active:
+		return
+	if def.accept.is_empty():
+		return
+	if ev.position.distance_to(global_position) > def.listen_radius:
+		return
+	if ev.intensity < def.min_intensity:
+		EventBus.puzzle_rejected.emit(def.id, &"too_quiet")
+		return
+	if not def.accept.has(ev.print_name):
+		EventBus.puzzle_rejected.emit(def.id, &"wrong_print")
+		return
+	_handle_match(ev)
+
+func _handle_match(ev: SoundEvent) -> void:
+	if def.accept.size() == 1:
+		_open()
+		return
+	# 多声纹：窗口内各出现一次
+	if _satisfied.has(ev.print_name):
+		return
+	if _satisfied.is_empty():
+		_first_match_usec = Time.get_ticks_usec()
+	_satisfied.append(ev.print_name)
+	if _satisfied.size() >= def.accept.size():
+		# 校验窗口（若要求）
+		if def.window_s > 0.0:
+			var spread := (Time.get_ticks_usec() - _first_match_usec) / 1_000_000.0
+			if spread > def.window_s:
+				_reset()
+				EventBus.puzzle_rejected.emit(def.id, &"too_slow")
+				return
+		_open()
+	else:
+		# 单音起窗：若窗口超时，重置
+		if def.window_s > 0.0:
+			_hint_wait()
+
+func _hint_wait() -> void:
+	# 简化：由 _process 检查窗口是否过期
+	pass
+
+func _process(_delta: float) -> void:
+	if _active and not _satisfied.is_empty() and def.window_s > 0.0 and def.accept.size() > 1:
+		var spread := (Time.get_ticks_usec() - _first_match_usec) / 1_000_000.0
+		if spread > def.window_s:
+			_reset()
+
+func _reset() -> void:
+	_satisfied.clear()
+	_first_match_usec = 0
+
+func _open() -> void:
+	_active = false
+	_satisfied.clear()
+	EventBus.puzzle_activated.emit(def.id)
+	# 视觉：变亮 + 渐隐
+	if _visual:
+		_visual.modulate = Color("#6FD3A8")
+	if _open_tween:
+		_open_tween.kill()
+	_open_tween = create_tween()
+	if barrier and _body:
+		_body.set_deferred("disabled", true)
+		_body.visible = false
+		_open_tween.tween_property(_visual, "modulate:a", 0.0, 0.4)
+	if def.hold_s > 0.0:
+		_open_tween.tween_interval(def.hold_s)
+		_open_tween.tween_callback(_close)
+
+func _close() -> void:
+	_active = true
+	if _visual:
+		_visual.modulate = Color(1, 1, 1, 0.9)
+	if barrier and _body:
+		_body.set_deferred("disabled", false)
+		_body.visible = true
