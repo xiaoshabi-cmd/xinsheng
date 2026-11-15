@@ -22,6 +22,22 @@ func _basic_checks() -> Array:
 	if load("res://resources/audio/sfx/sfx_drum_peck.wav") == null:
 		fails.append("wav")
 
+	# 美术占位图：数量 + 关键素材可被 Art 接入层命中
+	var art_count := 0
+	for cat in ["characters", "props", "env", "ui", "fx", "icons"]:
+		var dir := DirAccess.open("res://resources/art/" + cat)
+		if dir == null:
+			fails.append("art_dir:" + cat)
+			continue
+		for fn in dir.get_files():
+			if fn.ends_with(".png"):
+				art_count += 1
+	if art_count < 50:
+		fails.append("art_count=%d" % art_count)
+	for pair in [[&"actor_jiu", "characters"], [&"prop_vine_gate", "props"], [&"icon_print_chirp", "icons"]]:
+		if not Art.has(pair[0], pair[1]):
+			fails.append("art_miss:" + String(pair[0]))
+
 	for z in ["z1_slope", "z2_moss", "z3_hollow", "z4_ridge", "z5_ford", "z6_grove", "player"]:
 		var path := "res://scenes/zones/%s.tscn" % z if z != "player" else "res://scenes/actors/player.tscn"
 		var scene: PackedScene = load(path)
