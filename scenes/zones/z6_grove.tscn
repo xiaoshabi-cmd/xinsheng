@@ -1,8 +1,7 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/zones/zone_placeholder.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/zones/z6_grove.gd" id="1"]
 
 [node name="Z6" type="Node2D"]
 script = ExtResource("1")
-zone_id = &"z6"
-display_name = "Z6 对岸鹊林"
+

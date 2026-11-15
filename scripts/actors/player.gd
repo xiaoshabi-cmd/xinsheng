@@ -62,6 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		SceneRouter.request_pause(true)
 
 func _voice() -> void:
+	if GameState.in_duet:
+		return  # 对唱期间由 DuetJudge 接管发声
 	var now := Time.get_ticks_usec() / 1_000_000.0
 	if now < _chirp_cd:
 		return

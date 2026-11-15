@@ -18,6 +18,7 @@ var current_zone: Node = null
 var _menu_screen: Control = null
 var _hud: CanvasLayer = null
 var _pause_menu: Control = null
+var _ending_overlay: Control = null
 var _fading := false
 
 func _ready() -> void:
@@ -141,6 +142,12 @@ func play_cutscene(cutscene_id: StringName) -> void:
 
 func play_ending(ending_id: StringName) -> void:
 	EventBus.ending_requested.emit(ending_id)
+	if _ending_overlay == null:
+		var s: PackedScene = load("res://scenes/ui/ending_overlay.tscn")
+		_ending_overlay = s.instantiate()
+		ui_root.add_child(_ending_overlay)
+	if _ending_overlay.has_method("show_ending"):
+		_ending_overlay.show_ending(String(ending_id))
 
 func _setup_ui() -> void:
 	if _hud == null:

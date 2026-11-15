@@ -10,6 +10,7 @@ var megaphone: bool = false
 var slots: Array[RecordingSlot] = []
 var last_spawn: StringName = &"default"
 var player: Node = null               # 当前玩家节点（SceneRouter 注入）
+var in_duet: bool = false             # 对唱进行中（由 DuetJudge 接管 J 发声）
 
 func _ready() -> void:
 	for i in SLOT_COUNT:

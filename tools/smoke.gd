@@ -22,7 +22,7 @@ func _basic_checks() -> Array:
 	if load("res://resources/audio/sfx/sfx_drum_peck.wav") == null:
 		fails.append("wav")
 
-	for z in ["z1_slope", "z2_moss", "z3_hollow", "player"]:
+	for z in ["z1_slope", "z2_moss", "z3_hollow", "z4_ridge", "z5_ford", "z6_grove", "player"]:
 		var path := "res://scenes/zones/%s.tscn" % z if z != "player" else "res://scenes/actors/player.tscn"
 		var scene: PackedScene = load(path)
 		if scene == null:
