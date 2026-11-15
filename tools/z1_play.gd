@@ -27,7 +27,9 @@ func _run() -> void:
 	EventBus.zone_exited.connect(func(z): _events.append("exited %s" % z))
 
 	SceneRouter.start_new_game()
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(0.6).timeout
+	await _skip_cutscene()
+	await get_tree().create_timer(1.8).timeout
 	for i in 4:
 		await _press(KEY_SPACE)
 
@@ -48,3 +50,11 @@ func _run() -> void:
 	print("[Z1] events=%s" % str(_events))
 	print("Z1 PLAY DONE")
 	get_tree().quit()
+
+func _skip_cutscene() -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = KEY_ESCAPE; ev.pressed = true
+	Input.parse_input_event(ev)
+	await get_tree().process_frame
+	var up := InputEventKey.new(); up.physical_keycode = KEY_ESCAPE; up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().process_frame

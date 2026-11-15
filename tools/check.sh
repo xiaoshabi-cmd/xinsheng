@@ -4,7 +4,7 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=16
+TOTAL=18
 STEP=1
 
 run_step() {
@@ -26,6 +26,12 @@ grep -q "INTEGRATION OK" /tmp/xs_int.log || { echo "INTEGRATION FAIL"; exit 1; }
 
 run_step "boot (黑幕/菜单/标题)" /tmp/xs_boot.log --quit-after 1000000 res://tests/boot_test.tscn
 grep -q "BOOT OK" /tmp/xs_boot.log || { echo "BOOT FAIL"; exit 1; }
+
+run_step "cutscene (黑屏文本)" /tmp/xs_cut.log --quit-after 1000000 res://tests/cutscene.tscn
+grep -q "CUTSCENE OK" /tmp/xs_cut.log || { echo "CUTSCENE FAIL"; exit 1; }
+
+run_step "ending flow (3 结局)" /tmp/xs_end.log --quit-after 1000000 res://tests/ending_flow.tscn
+grep -q "ENDING OK" /tmp/xs_end.log || { echo "ENDING FAIL"; exit 1; }
 
 run_step "playthrough Z1-Z6" /tmp/xs_play.log --quit-after 1000000 res://tests/playthrough.tscn
 grep -q "PLAYTHROUGH OK" /tmp/xs_play.log || { echo "PLAYTHROUGH FAIL"; exit 1; }

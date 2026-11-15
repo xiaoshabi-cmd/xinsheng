@@ -23,12 +23,8 @@ func get_interact_label() -> String:
 func interact(_player: Node) -> void:
 	AudioDirector.play_ui(&"sfx_pickup", -4.0)
 	GameState.equip_megaphone(true)
-	# 每局只播一次：后续捡起/放下不再重复弹对话
+	# 每局只播一次：后续捡起/放下不再重复播放过场
 	if not GameState.has_flag(&"megaphone_intro_shown"):
 		GameState.set_flag(&"megaphone_intro_shown")
-		EventBus.dialogue_requested.emit([
-			["啾", "……什么东西。"],
-			["啾", "这也太像它了。"],
-			["啾", "按下去……就会记住？"],
-		])
+		SceneRouter.play_cutscene(&"cut_02")
 	queue_free()

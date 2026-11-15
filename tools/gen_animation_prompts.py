@@ -917,6 +917,8 @@ def build_guide_md(data: dict) -> str:
     add("> 本页是**阅读版 + 工作流**；每个镜头的完整中英 prompt 见")
     add("> [`prompts/animation/full_prompts.md`](../../../prompts/animation/full_prompts.md)，")
     add("> 机器可读版见 [`prompts/animation/animation_prompts.json`](../../../prompts/animation/animation_prompts.json)。")
+    add(">")
+    add("> 内容：**23 个游戏内序列帧 + 44 个分镜（38 个生成 + 6 个黑场/UI 代码处理）+ 6 个环境/机关循环**；默认 16-bit 像素风。")
     add("")
     add("## 0. 快速开始")
     add("")

@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "project": "心声都已变历史",
+ "purpose": "AI music prompts for the main theme and ending variations",
+ "motif": {
+  "name": "喜鹊 11 音动机",
+  "durations": [
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3
+  ],
+  "notes": [
+   "A4",
+   "C5",
+   "E5",
+   "D5",
+   "C5",
+   "A4",
+   "G4",
+   "A4",
+   "C5",
+   "E5",
+   "A5"
+  ],
+  "game_bpm": 252,
+  "theme_bpm": 64,
+  "beat_s": 0.9375,
+  "statement_s": 15.0,
+  "chords": [
+   "Am",
+   "F",
+   "C",
+   "G"
+  ],
+  "description_zh": "11 个音，时值比 1 2 2 2 1 1 1 1 1 1 3；游戏内 252 BPM，主题曲取 1/4 速的 63–64 BPM。推荐 64 BPM：16 拍 = 15.0 秒，4 遍正好 60 秒。",
+  "description_en": "11 notes, duration ratio 1 2 2 2 1 1 1 1 1 1 3; the in-game duet runs at 252 BPM, the theme uses a quarter-time 63–64 BPM. At 64 BPM one statement is exactly 15.0 s, so four statements fill a 60 s loop.",
+  "contour_en": "A4 C5 E5 D5 C5 A4 G4 A4 C5 E5 A5",
+  "contour_zh": "A4 C5 E5 D5 C5 A4 G4 A4 C5 E5 A5"
+ },
+ "global_exclude_en": "vocals, lyrics, words, spoken word, rap, choir, drums, drum kit, percussion, beat, EDM, synthwave, rock, jazz, lo-fi hip hop, epic trailer, orchestral bombast, brass fanfare, bird call samples, clipping",
+ "global_exclude_zh": "人声、歌词、念白、说唱、合唱、鼓、鼓组、打击乐、节拍、电子舞曲、合成器浪潮、摇滚、爵士、Lo-fi 嘻哈、史诗预告片、管弦大轰炸、铜管号角、真实鸟叫采样、削波",
+ "tracks": [
+  {
+   "id": "bgm_title",
+   "file": "bgm/bgm_title.wav",
+   "title": "主题曲 · 心声都已变历史",
+   "role": "主菜单 / 标题 / 过场",
+   "duration": 60,
+   "loop": true,
+   "bpm": 64,
+   "key": "A minor",
+   "meter": "4/4",
+   "mood": "intimate, breathing, bittersweet, a small ember of hope",
+   "instrumentation": "close-miked felt piano, celesta/glockenspiel, solo cello, warm analog pad, rain and river field recordings, tape hiss",
+   "suno_short": "cinematic ambient neoclassical, felt piano, celesta, glockenspiel, solo cello, warm analog pad, rain field recording, tape hiss, 64 BPM, A minor, instrumental, sparse, intimate, bittersweet, seamless 60-second loop, no drums, no vocals",
+   "suno_long": "An intimate cinematic ambient neoclassical cue for a 2D game about a wounded songbird. 64 BPM, A minor, 4/4. Close-miked felt piano, celesta and glockenspiel representing a magpie's bell-like song, solo cello, warm analog pad, distant rain and river field recordings, quiet tape hiss. A recurring 11-note motif with a long-short-long rhythm appears four times over 60 seconds: piano fragment, celesta statement, cello development, piano return. Sparse, breathing, bittersweet, hopeful but not triumphant. No drums, no percussion, no vocals, no lyrics, no epic climax, no bird-call samples. Seamless loop, mono-compatible, wide stereo.",
+   "lyrics": "[Instrumental]\n[Intro: rain, tape hiss, solo piano fragment of the 11-note motif]\n[Theme A: celesta states the full motif, soft cello counterline]\n[Development: cello takes the motif, piano arpeggios, pad swells gently]\n[Return: piano fragment, suspended chord, rain and tape hiss return]\n[Outro: tape hiss, loop point]",
+   "exclude_extra": "no fade in, no fade out at loop, no long silence at start, no sound effects, no foley, no distortion, no epic drop, no piano ballad cliches, no new age waterfall pads",
+   "udio": "cinematic ambient, neoclassical, felt piano, celesta, glockenspiel, solo cello, analog pad, rain, tape hiss, 64 bpm, a minor, instrumental, sparse, intimate, seamless loop, no drums, no vocals",
+   "zh": "电影感氛围新古典，毡音钢琴、钢片琴/钟琴、独奏大提琴、暖模拟铺底，远处雨声与河水实地录音，轻微磁带底噪；64 BPM，A 小调，4/4，器乐，无歌词、无鼓。11 音主题动机以“长-短-长”节奏出现 4 次：钢琴碎片 → 钢片琴完整陈述 → 大提琴发展 → 钢琴回归；稀疏、呼吸感、苦涩但有一线希望；不要史诗高潮，不要真实鸟叫采样。60 秒无缝循环，首尾可接。",
+   "structure": [
+    [
+     "0:00–0:15",
+     "前奏：雨声、磁带底噪、钢琴只弹动机前 3 个音；留白多"
+    ],
+    [
+     "0:15–0:30",
+     "Theme A：钢片琴完整 11 音，大提琴低音对位，pad 轻铺"
+    ],
+    [
+     "0:30–0:45",
+     "发展：大提琴接动机，钢琴分解和弦，情绪略起但不爆"
+    ],
+    [
+     "0:45–1:00",
+     "回归：钢琴碎片，停在 Am(add9) 悬置和弦，雨声/底噪回到开头"
+    ]
+   ],
+   "mix": "60.000 s；-16 LUFS integrated；-1.5 dBTP；44.1 kHz/16-bit mono 游戏版；保留立体声母版；循环点无淡入淡出",
+   "notes": "主菜单会循环很久：不要有大旋律钩子反复轰炸；钢片琴代表喜鹊，不要用真实鸟叫当主旋律。",
+   "exclude_en": "vocals, lyrics, words, spoken word, rap, choir, drums, drum kit, percussion, beat, EDM, synthwave, rock, jazz, lo-fi hip hop, epic trailer, orchestral bombast, brass fanfare, bird call samples, clipping, no fade in, no fade out at loop, no long silence at start, no sound effects, no foley, no distortion, no epic drop, no piano ballad cliches, no new age waterfall pads",
+   "exclude_zh": "人声、歌词、念白、说唱、合唱、鼓、鼓组、打击乐、节拍、电子舞曲、合成器浪潮、摇滚、爵士、Lo-fi 嘻哈、史诗预告片、管弦大轰炸、铜管号角、真实鸟叫采样、削波, no fade in, no fade out at loop, no long silence at start, no sound effects, no foley, no distortion, no epic drop, no piano ballad cliches, no new age waterfall pads",
+   "suno_style_short": "cinematic ambient neoclassical, felt piano, celesta, glockenspiel, solo cello, warm analog pad, rain field recording, tape hiss, 64 BPM, A minor, instrumental, sparse, intimate, bittersweet, seamless 60-second loop, no drums, no vocals",
+   "suno_style_long": "An intimate cinematic ambient neoclassical cue for a 2D game about a wounded songbird. 64 BPM, A minor, 4/4. Close-miked felt piano, celesta and glockenspiel representing a magpie's bell-like song, solo cello, warm analog pad, distant rain and river field recordings, quiet tape hiss. A recurring 11-note motif with a long-short-long rhythm appears four times over 60 seconds: piano fragment, celesta statement, cello development, piano return. Sparse, breathing, bittersweet, hopeful but not triumphant. No drums, no percussion, no vocals, no lyrics, no epic climax, no bird-call samples. Seamless loop, mono-compatible, wide stereo.",
+   "suno_lyrics": "[Instrumental]\n[Intro: rain, tape hiss, solo piano fragment of the 11-note motif]\n[Theme A: celesta states the full motif, soft cello counterline]\n[Development: cello takes the motif, piano arpeggios, pad swells gently]\n[Return: piano fragment, suspended chord, rain and tape hiss return]\n[Outro: tape hiss, loop point]",
+   "udio_tags": "cinematic ambient, neoclassical, felt piano, celesta, glockenspiel, solo cello, analog pad, rain, tape hiss, 64 bpm, a minor, instrumental, sparse, intimate, seamless loop, no drums, no vocals",
+   "zh_prompt": "电影感氛围新古典，毡音钢琴、钢片琴/钟琴、独奏大提琴、暖模拟铺底，远处雨声与河水实地录音，轻微磁带底噪；64 BPM，A 小调，4/4，器乐，无歌词、无鼓。11 音主题动机以“长-短-长”节奏出现 4 次：钢琴碎片 → 钢片琴完整陈述 → 大提琴发展 → 钢琴回归；稀疏、呼吸感、苦涩但有一线希望；不要史诗高潮，不要真实鸟叫采样。60 秒无缝循环，首尾可接。"
+  },
+  {
+   "id": "bgm_ending_good",
+   "file": "bgm/bgm_ending_good.wav",
+   "title": "好结局 · 心声不必都变历史",
+   "role": "CUT_04A 好结局",
+   "duration": 45,
+   "loop": false,
+   "bpm": 64,
+   "key": "C major",
+   "meter": "4/4",
+   "mood": "warm, grateful, quiet sunrise, tender resolution",
+   "instrumentation": "felt piano, celesta, solo cello, warm string ensemble, wordless female hum, soft bell",
+   "suno_short": "warm cinematic neoclassical, felt piano, celesta, solo cello, warm strings, wordless female hum, soft bell, 64 BPM, C major, instrumental, hopeful, tender, 45 seconds, no drums, no lyrics",
+   "suno_long": "A warm, resolved 45-second ending cue for the good ending of a 2D game about a songbird. 64 BPM, C major, 4/4. The same 11-note magpie motif from the main theme, now in major, stated three times over 45 seconds: felt piano, then solo cello, then warm strings with a wordless female hum (no words). A single celesta bell at the final resolution. Intimate, grateful, a quiet sunrise after rain. No drums, no percussion, no lyrics, no epic trailer, no choir. Fade in 1 s, fade out 2 s, mono-compatible.",
+   "lyrics": "[Instrumental]\n[Intro: soft piano, rain tail]\n[Theme: cello states the major 11-note motif]\n[Rise: strings and wordless female hum join, piano arpeggios]\n[Resolution: full statement resolves to C major; single celesta bell; fade]",
+   "exclude_extra": "no sound effects, no foley, no distortion, no triumphant brass, no pop drums, no key change to bombast",
+   "udio": "warm cinematic neoclassical, felt piano, celesta, solo cello, string ensemble, wordless female hum, soft bell, 64 bpm, c major, instrumental, hopeful, tender, no drums, no lyrics",
+   "zh": "温暖、解决感强的 45 秒好结局配乐。64 BPM，C 大调，4/4。主题曲的 11 音喜鹊动机转到大调，45 秒内出现 3 次：钢琴 → 大提琴 → 暖弦乐 + 无词女声哼唱（不要歌词）。最后用一记钢片琴铃音落在 C 大调。亲密、感激、雨后初晴；无鼓、无歌词、无史诗预告片、无合唱。1 秒淡入、2 秒淡出，单声道兼容。",
+   "structure": [
+    [
+     "0:00–0:08",
+     "钢琴 + 雨声尾巴，动机碎片"
+    ],
+    [
+     "0:08–0:20",
+     "大提琴完整大调动机，钢琴轻伴奏"
+    ],
+    [
+     "0:20–0:32",
+     "暖弦乐与无词女声加入，情绪抬升但不爆"
+    ],
+    [
+     "0:32–0:45",
+     "完整动机解决到 C 大调，一记钢片琴铃音，淡出"
+    ]
+   ],
+   "mix": "45.000 s；-15 LUFS integrated；-1.5 dBTP；1 s 淡入 / 2 s 淡出；44.1 kHz/16-bit mono 游戏版",
+   "notes": "与主主题共用动机；好结局是“自己的声音被接住”，不是胜利进行曲。",
+   "exclude_en": "vocals, lyrics, words, spoken word, rap, choir, drums, drum kit, percussion, beat, EDM, synthwave, rock, jazz, lo-fi hip hop, epic trailer, orchestral bombast, brass fanfare, bird call samples, clipping, no sound effects, no foley, no distortion, no triumphant brass, no pop drums, no key change to bombast",
+   "exclude_zh": "人声、歌词、念白、说唱、合唱、鼓、鼓组、打击乐、节拍、电子舞曲、合成器浪潮、摇滚、爵士、Lo-fi 嘻哈、史诗预告片、管弦大轰炸、铜管号角、真实鸟叫采样、削波, no sound effects, no foley, no distortion, no triumphant brass, no pop drums, no key change to bombast",
+   "suno_style_short": "warm cinematic neoclassical, felt piano, celesta, solo cello, warm strings, wordless female hum, soft bell, 64 BPM, C major, instrumental, hopeful, tender, 45 seconds, no drums, no lyrics",
+   "suno_style_long": "A warm, resolved 45-second ending cue for the good ending of a 2D game about a songbird. 64 BPM, C major, 4/4. The same 11-note magpie motif from the main theme, now in major, stated three times over 45 seconds: felt piano, then solo cello, then warm strings with a wordless female hum (no words). A single celesta bell at the final resolution. Intimate, grateful, a quiet sunrise after rain. No drums, no percussion, no lyrics, no epic trailer, no choir. Fade in 1 s, fade out 2 s, mono-compatible.",
+   "suno_lyrics": "[Instrumental]\n[Intro: soft piano, rain tail]\n[Theme: cello states the major 11-note motif]\n[Rise: strings and wordless female hum join, piano arpeggios]\n[Resolution: full statement resolves to C major; single celesta bell; fade]",
+   "udio_tags": "warm cinematic neoclassical, felt piano, celesta, solo cello, string ensemble, wordless female hum, soft bell, 64 bpm, c major, instrumental, hopeful, tender, no drums, no lyrics",
+   "zh_prompt": "温暖、解决感强的 45 秒好结局配乐。64 BPM，C 大调，4/4。主题曲的 11 音喜鹊动机转到大调，45 秒内出现 3 次：钢琴 → 大提琴 → 暖弦乐 + 无词女声哼唱（不要歌词）。最后用一记钢片琴铃音落在 C 大调。亲密、感激、雨后初晴；无鼓、无歌词、无史诗预告片、无合唱。1 秒淡入、2 秒淡出，单声道兼容。"
+  },
+  {
+   "id": "bgm_ending_bad",
+   "file": "bgm/bgm_ending_bad.wav",
+   "title": "坏结局 B1 · 沉默",
+   "role": "CUT_04B1 坏结局·沉默（当前单文件坏结局）",
+   "duration": 40,
+   "loop": false,
+   "bpm": 58,
+   "key": "A minor",
+   "meter": "4/4",
+   "mood": "hollow, unresolved, intimate, after the rain",
+   "instrumentation": "detuned music box, felt piano, low cello, rain, tape hiss",
+   "suno_short": "melancholic neoclassical, detuned music box, felt piano, low cello, rain, tape hiss, 58 BPM, A minor, instrumental, sparse, unresolved, 40 seconds, no drums, no vocals",
+   "suno_long": "A sparse, unresolved 40-second bad-ending cue for the 'silent' ending of a 2D game. 58 BPM, A minor, 4/4. The 11-note magpie motif is fragmented: only the first three notes appear, then a long pause, then a detuned music-box echo. Felt piano, low cello, rain and tape hiss. No vocals, no drums, no resolution; end on a suspended chord and let the tape hiss continue. Intimate, hollow, not horror. No jump scares, no gore.",
+   "lyrics": "[Instrumental]\n[Intro: rain, tape hiss, piano plays only the first three notes]\n[Pause: long silence, low cello swell]\n[Echo: detuned music box repeats a broken fragment]\n[End: suspended chord, tape hiss continues, no resolution]",
+   "exclude_extra": "no sound effects, no foley, no distortion, no horror stings, no jump scare, no dissonant screaming, no drums",
+   "udio": "melancholic neoclassical, detuned music box, felt piano, low cello, rain, tape hiss, 58 bpm, a minor, instrumental, sparse, unresolved, no drums, no vocals",
+   "zh": "稀疏、未解决的 40 秒坏结局配乐（沉默结局）。58 BPM，A 小调，4/4。11 音喜鹊动机被拆碎：只出现前 3 个音，长停顿，然后是一段走音的音乐盒回声。毡音钢琴、低音大提琴、雨声、磁带底噪；无人声、无鼓、无解决；停在悬置和弦上，让底噪继续。亲密、空洞，不要恐怖片惊吓、不要血腥。",
+   "structure": [
+    [
+     "0:00–0:08",
+     "雨声、底噪，钢琴只弹动机前 3 个音"
+    ],
+    [
+     "0:08–0:20",
+     "长停顿，低音大提琴缓慢起伏"
+    ],
+    [
+     "0:20–0:32",
+     "走音音乐盒重复破碎动机"
+    ],
+    [
+     "0:32–0:40",
+     "悬置和弦，底噪继续，不解决"
+    ]
+   ],
+   "mix": "40.000 s；-18 LUFS integrated；-2.0 dBTP；1 s 淡入 / 2 s 淡出；44.1 kHz/16-bit mono 游戏版",
+   "notes": "当前游戏只加载一个 bgm_ending_bad；B1 用于这个文件。若拆分 B1/B2，需要加第二个文件和代码分支。",
+   "exclude_en": "vocals, lyrics, words, spoken word, rap, choir, drums, drum kit, percussion, beat, EDM, synthwave, rock, jazz, lo-fi hip hop, epic trailer, orchestral bombast, brass fanfare, bird call samples, clipping, no sound effects, no foley, no distortion, no horror stings, no jump scare, no dissonant screaming, no drums",
+   "exclude_zh": "人声、歌词、念白、说唱、合唱、鼓、鼓组、打击乐、节拍、电子舞曲、合成器浪潮、摇滚、爵士、Lo-fi 嘻哈、史诗预告片、管弦大轰炸、铜管号角、真实鸟叫采样、削波, no sound effects, no foley, no distortion, no horror stings, no jump scare, no dissonant screaming, no drums",
+   "suno_style_short": "melancholic neoclassical, detuned music box, felt piano, low cello, rain, tape hiss, 58 BPM, A minor, instrumental, sparse, unresolved, 40 seconds, no drums, no vocals",
+   "suno_style_long": "A sparse, unresolved 40-second bad-ending cue for the 'silent' ending of a 2D game. 58 BPM, A minor, 4/4. The 11-note magpie motif is fragmented: only the first three notes appear, then a long pause, then a detuned music-box echo. Felt piano, low cello, rain and tape hiss. No vocals, no drums, no resolution; end on a suspended chord and let the tape hiss continue. Intimate, hollow, not horror. No jump scares, no gore.",
+   "suno_lyrics": "[Instrumental]\n[Intro: rain, tape hiss, piano plays only the first three notes]\n[Pause: long silence, low cello swell]\n[Echo: detuned music box repeats a broken fragment]\n[End: suspended chord, tape hiss continues, no resolution]",
+   "udio_tags": "melancholic neoclassical, detuned music box, felt piano, low cello, rain, tape hiss, 58 bpm, a minor, instrumental, sparse, unresolved, no drums, no vocals",
+   "zh_prompt": "稀疏、未解决的 40 秒坏结局配乐（沉默结局）。58 BPM，A 小调，4/4。11 音喜鹊动机被拆碎：只出现前 3 个音，长停顿，然后是一段走音的音乐盒回声。毡音钢琴、低音大提琴、雨声、磁带底噪；无人声、无鼓、无解决；停在悬置和弦上，让底噪继续。亲密、空洞，不要恐怖片惊吓、不要血腥。"
+  },
+  {
+   "id": "bgm_ending_bad_scare",
+   "file": "bgm/bgm_ending_bad_scare.wav",
+   "title": "坏结局 B2 · 惊飞（可选扩展）",
+   "role": "CUT_04B2 坏结局·惊飞（可选，当前未单独加载）",
+   "duration": 45,
+   "loop": false,
+   "bpm": 60,
+   "key": "A minor",
+   "meter": "4/4",
+   "mood": "memory played back wrong, degraded, unsettling, not horror",
+   "instrumentation": "degraded radio/megaphone, tape saturation, low drone, feedback, felt piano fragments",
+   "suno_short": "dark ambient neoclassical, degraded radio, megaphone, tape saturation, low drone, feedback, felt piano fragments, 60 BPM, A minor, instrumental, unsettling, 45 seconds, no drums, no vocals",
+   "suno_long": "A 45-second 'scare away' bad-ending cue. The same 11-note motif is played through a broken megaphone and radio: bit-crushed, pitch-unstable, swallowed by feedback and tape saturation. Low drone, distorted piano fragments, no drums, no vocals, no lyrics. It should feel like a memory being played back incorrectly, not a horror jump scare. End with a power-down click and three seconds of static. No gore, no screaming, no jump scare.",
+   "lyrics": "[Instrumental]\n[Intro: megaphone click, radio static, first motif notes]\n[Degrade: motif through broken speaker, pitch drifts, feedback rises]\n[Collapse: low drone, fragments of the motif, no resolution]\n[End: power-down click, three seconds of static]",
+   "exclude_extra": "no horror, no jump scare, no screaming, no gore, no drums",
+   "udio": "dark ambient, neoclassical, degraded radio, megaphone, tape saturation, low drone, feedback, piano fragments, 60 bpm, a minor, instrumental, unsettling, no drums, no vocals",
+   "zh": "45 秒“惊飞”坏结局配乐（可选扩展）。同一个 11 音动机通过破损的喇叭/收音机播放：位深压缩、音高不稳、被反馈和磁带饱和吞没；低音 drone、失真钢琴碎片；无人声、无鼓、无歌词。像一段记忆被错误回放，不要恐怖片惊吓、不要尖叫、不要血腥。结尾用断电咔哒 + 3 秒静电。",
+   "structure": [
+    [
+     "0:00–0:10",
+     "喇叭咔哒、收音机静电，动机前几个音"
+    ],
+    [
+     "0:10–0:25",
+     "动机经过破喇叭，音高漂移，反馈渐起"
+    ],
+    [
+     "0:25–0:38",
+     "低音 drone，动机碎片崩塌，不解决"
+    ],
+    [
+     "0:38–0:45",
+     "断电咔哒，3 秒静电，结束"
+    ]
+   ],
+   "mix": "45.000 s；-15 LUFS integrated；-1.5 dBTP；1 s 淡入 / 2 s 淡出；44.1 kHz/16-bit mono 游戏版",
+   "notes": "只作为可选扩展；当前代码没有单独加载这个文件。若使用，需要 EndingOverlay 按 ending_id 分支。",
+   "exclude_en": "vocals, lyrics, words, spoken word, rap, choir, drums, drum kit, percussion, beat, EDM, synthwave, rock, jazz, lo-fi hip hop, epic trailer, orchestral bombast, brass fanfare, bird call samples, clipping, no horror, no jump scare, no screaming, no gore, no drums",
+   "exclude_zh": "人声、歌词、念白、说唱、合唱、鼓、鼓组、打击乐、节拍、电子舞曲、合成器浪潮、摇滚、爵士、Lo-fi 嘻哈、史诗预告片、管弦大轰炸、铜管号角、真实鸟叫采样、削波, no horror, no jump scare, no screaming, no gore, no drums",
+   "suno_style_short": "dark ambient neoclassical, degraded radio, megaphone, tape saturation, low drone, feedback, felt piano fragments, 60 BPM, A minor, instrumental, unsettling, 45 seconds, no drums, no vocals",
+   "suno_style_long": "A 45-second 'scare away' bad-ending cue. The same 11-note motif is played through a broken megaphone and radio: bit-crushed, pitch-unstable, swallowed by feedback and tape saturation. Low drone, distorted piano fragments, no drums, no vocals, no lyrics. It should feel like a memory being played back incorrectly, not a horror jump scare. End with a power-down click and three seconds of static. No gore, no screaming, no jump scare.",
+   "suno_lyrics": "[Instrumental]\n[Intro: megaphone click, radio static, first motif notes]\n[Degrade: motif through broken speaker, pitch drifts, feedback rises]\n[Collapse: low drone, fragments of the motif, no resolution]\n[End: power-down click, three seconds of static]",
+   "udio_tags": "dark ambient, neoclassical, degraded radio, megaphone, tape saturation, low drone, feedback, piano fragments, 60 bpm, a minor, instrumental, unsettling, no drums, no vocals",
+   "zh_prompt": "45 秒“惊飞”坏结局配乐（可选扩展）。同一个 11 音动机通过破损的喇叭/收音机播放：位深压缩、音高不稳、被反馈和磁带饱和吞没；低音 drone、失真钢琴碎片；无人声、无鼓、无歌词。像一段记忆被错误回放，不要恐怖片惊吓、不要尖叫、不要血腥。结尾用断电咔哒 + 3 秒静电。"
+  }
+ ]
+}

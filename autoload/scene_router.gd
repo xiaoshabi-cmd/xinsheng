@@ -75,7 +75,9 @@ func boot_to_main_menu() -> void:
 
 func start_new_game() -> void:
 	GameState.reset_run(true)
-	goto_zone(&"z1", &"spawn")
+	play_cutscene(&"cut_01", func() -> void:
+		goto_zone(&"z1", &"spawn")
+	)
 
 func continue_game() -> void:
 	if GameState.load_game():
@@ -145,14 +147,32 @@ func request_pause(on: bool) -> void:
 			_pause_menu.visible = false
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("World"), 0.0)
 
-func play_cutscene(cutscene_id: StringName) -> void:
-	# MVP：占位，直接忽略（过场由房间脚本用气泡实现）
-	EventBus.cutscene_requested.emit(cutscene_id)
-
-func play_ending(ending_id: StringName) -> void:
+## 播放黑屏文本过场；结束后执行 then（如果正在过场则忽略新的请求）
+func play_cutscene(cutscene_id: StringName, then: Callable = Callable()) -> void:
+	var cp := ui_root.get_node_or_null("CutscenePlayer") if ui_root != null else null
+	if cp == null:
+		if then.is_valid():
+			then.call()
+		return
+	if cp.is_active():
+		return
+	_hide_menu()
 	if _menu_screen != null and _menu_screen.has_method("stop_music"):
 		_menu_screen.stop_music()
+	cp.play(CutsceneData.get_lines(cutscene_id), then)
+
+
+func play_ending(ending_id: StringName) -> void:
 	EventBus.ending_requested.emit(ending_id)
+	var cut_id := StringName("cut_04a")
+	match String(ending_id):
+		"bad_silent": cut_id = &"cut_04b1"
+		"bad_scare": cut_id = &"cut_04b2"
+	play_cutscene(cut_id, func() -> void: _show_ending_card(ending_id))
+
+func _show_ending_card(ending_id: StringName) -> void:
+	if _menu_screen != null and _menu_screen.has_method("stop_music"):
+		_menu_screen.stop_music()
 	if _ending_overlay == null:
 		var s: PackedScene = load("res://scenes/ui/ending_overlay.tscn")
 		_ending_overlay = s.instantiate()
@@ -176,6 +196,9 @@ func _setup_ui() -> void:
 	if ui_root.get_node_or_null("SlotSelect") == null:
 		var ss: PackedScene = load("res://scenes/ui/slot_select.tscn")
 		ui_root.add_child(ss.instantiate())
+	if ui_root.get_node_or_null("CutscenePlayer") == null:
+		var cs: PackedScene = load("res://scenes/ui/cutscene_player.tscn")
+		ui_root.add_child(cs.instantiate())
 
 ## 3 槽全满时，让玩家选择覆盖哪一格（on_pick 收到 0/1/2）
 func show_slot_select(on_pick: Callable) -> void:

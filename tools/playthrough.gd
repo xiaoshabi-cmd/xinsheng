@@ -39,7 +39,9 @@ func _run() -> void:
 	get_tree().root.add_child(main)
 	await _wait(0.8)
 	SceneRouter.start_new_game()
-	await _wait(1.6)
+	await _wait(0.6)
+	await _skip_cutscene()
+	await _wait(1.8)
 	player = GameState.player
 	for i in 4:
 		var ev := InputEventKey.new(); ev.physical_keycode = KEY_SPACE; ev.pressed = true
@@ -114,3 +116,11 @@ func _run() -> void:
 	else:
 		print("PLAYTHROUGH FAIL:", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+func _skip_cutscene() -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = KEY_ESCAPE; ev.pressed = true
+	Input.parse_input_event(ev)
+	await get_tree().process_frame
+	var up := InputEventKey.new(); up.physical_keycode = KEY_ESCAPE; up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().process_frame

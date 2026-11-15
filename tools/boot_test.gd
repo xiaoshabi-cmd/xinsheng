@@ -20,9 +20,11 @@ func _run() -> void:
 	if menu == null or not menu.visible or msize.x < 100.0:
 		fails.append("menu_layout")
 
-	# 开始游戏 → Z1
+	# 开始游戏 → 跳过开场过场 → Z1
 	SceneRouter.start_new_game()
-	await get_tree().create_timer(1.4).timeout
+	await get_tree().create_timer(0.6).timeout
+	await _skip_cutscene()
+	await get_tree().create_timer(2.0).timeout
 	if SceneRouter.current_zone == null:
 		fails.append("no_zone")
 	if GameState.player == null:
@@ -73,3 +75,11 @@ func _run() -> void:
 	else:
 		print("BOOT FAIL:", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+func _skip_cutscene() -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = KEY_ESCAPE; ev.pressed = true
+	Input.parse_input_event(ev)
+	await get_tree().process_frame
+	var up := InputEventKey.new(); up.physical_keycode = KEY_ESCAPE; up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().process_frame

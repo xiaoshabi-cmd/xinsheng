@@ -38,6 +38,12 @@ func _setup() -> void:
 		add_child(h)
 		h.add_child(Art.sprite(&"actor_hatchling", "characters", Color("#E58A9C"), Vector2(20, 20), true))
 
+	# 过场 CUT_03（每局一次）
+	if not GameState.has_flag(&"cut_03_shown"):
+		GameState.set_flag(&"cut_03_shown")
+		var t := get_tree().create_timer(0.9)
+		t.timeout.connect(func() -> void: SceneRouter.play_cutscene(&"cut_03"))
+
 	# 对唱判定
 	_judge = DuetJudge.new()
 	add_child(_judge)
