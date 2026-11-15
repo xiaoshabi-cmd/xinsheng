@@ -95,6 +95,12 @@ func _ready() -> void:
 		if d == null or d.stream == null:
 			fails.append("def_stream_null")
 
+	# 环境循环的播放半径必须明显大于录音半径，否则房间另一头会静音
+	for d: SoundSourceDef in [AudioDirector.def_amb_water, AudioDirector.def_amb_metal,
+			AudioDirector.def_amb_insects, AudioDirector.def_amb_cave, AudioDirector.def_magpie]:
+		if d != null and d.play_radius < 900.0:
+			fails.append("play_radius_%s=%.0f" % [String(d.id), d.play_radius])
+
 	# 弃用文件不应再被加载
 	if ResourceLoader.exists("res://resources/audio/amb/amb_drum_drone.wav"):
 		fails.append("deprecated_drum_drone_still_exists")
