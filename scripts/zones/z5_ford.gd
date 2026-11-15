@@ -28,7 +28,7 @@ func _setup() -> void:
 
 	# 藤桥视觉（在右侧河面）
 	bridge = Art.sprite(&"prop_bridge", "props", Color("#A9835B"), Vector2(700, 48))
-	bridge.position = Vector2(990, 360)
+	bridge.position = Vector2(890, 360)
 	bridge.visible = false
 	add_child(bridge)
 

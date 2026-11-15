@@ -12,8 +12,9 @@ func _ready() -> void:
 	add_to_group("sound_source")
 	SoundField.register_source(self)
 	if show_visual:
-		var vis := Placeholders.sprite(_print_color(def.print_name if def else &""), Vector2(24, 24), true)
-		add_child(vis)
+		var pr: StringName = def.print_name if def != null else &""
+		var icon_id := StringName("icon_print_" + String(pr).to_lower())
+		add_child(Art.sprite(icon_id, "icons", _print_color(pr), Vector2(24, 24), true))
 	if def != null and def.stream != null:
 		_player = AudioStreamPlayer.new()
 		_player.stream = def.stream
