@@ -38,12 +38,19 @@ func _build_visual() -> void:
 	add_child(wing)
 
 func _physics_process(delta: float) -> void:
+	if GameState.in_dialogue:
+		velocity = Vector2.ZERO
+		return
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = dir * SPEED
 	move_and_slide()
 	_chirp_cd = maxf(0.0, _chirp_cd - delta)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.in_dialogue:
+		if event.is_action_pressed("pause"):
+			SceneRouter.request_pause(true)
+		return
 	if event.is_action_pressed("voice"):
 		_voice()
 	elif event.is_action_pressed("peck_pickup"):

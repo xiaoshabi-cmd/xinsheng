@@ -26,3 +26,15 @@ func _setup() -> void:
 	add_puzzle(Vector2(1160, 360), d, Color("#3E5B47"), true, Vector2(60, 640), "藤蔓门")
 
 	add_exit(Vector2(1225, 620), Vector2(40, 100), &"z2")
+
+	# 开场对话（每局一次）
+	if not GameState.has_flag(&"intro_shown"):
+		GameState.set_flag(&"intro_shown")
+		var t := get_tree().create_timer(0.9)
+		t.timeout.connect(func() -> void:
+			EventBus.dialogue_requested.emit([
+				["铁喙", "跑调。"],
+				["啾", "……疼。"],
+				["啾", "……那是什么声音。"],
+			])
+		)

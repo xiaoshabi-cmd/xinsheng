@@ -19,5 +19,9 @@ func get_interact_label() -> String:
 
 func interact(_player: Node) -> void:
 	GameState.equip_megaphone(true)
-	# 播一段拾取提示（气泡由 HUD/房间处理）
+	EventBus.dialogue_requested.emit([
+		["啾", "……什么东西。"],
+		["啾", "这也太像它了。"],
+		["啾", "按下去……就会记住？"],
+	])
 	queue_free()

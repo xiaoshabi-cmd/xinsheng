@@ -161,6 +161,9 @@ func _setup_ui() -> void:
 		_pause_menu = pm_scene.instantiate()
 		_pause_menu.visible = false
 		ui_root.add_child(_pause_menu)
+	if ui_root.get_node_or_null("DialogueBox") == null:
+		var db: PackedScene = load("res://scenes/ui/dialogue_box.tscn")
+		ui_root.add_child(db.instantiate())
 
 func _show_main_menu() -> void:
 	if _menu_screen == null:
