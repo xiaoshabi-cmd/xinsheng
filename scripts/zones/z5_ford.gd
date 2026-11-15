@@ -10,8 +10,9 @@ func _setup() -> void:
 	add_label(Vector2(520, 70), "Z5 声纹渡口", 26)
 	add_label(Vector2(120, 120), "录三种声音，回渡口石依次播放", 15, Color("#9FB3AC"))
 
-	# 三种可录声源
-	add_source(Vector2(300, 200), AudioDirector.def_amb_drum)
+	# 空心木：必须敲响才能录（P7 的木声来源）
+	add_prop(Vector2(300, 200), AudioDirector.def_peck_drum, "空心木", Color("#A9835B"), Vector2(44, 44), false, &"prop_hollow_wood")
+	# 溪流 / 废铁皮：自然持续发声，靠近即可录
 	add_source(Vector2(1050, 240), AudioDirector.def_amb_water)
 	add_source(Vector2(1080, 600), AudioDirector.def_amb_metal)
 

@@ -21,6 +21,7 @@
 | 08 | [项目架构与并发开发方案](docs/pugc-preproduction/xinsheng/08-项目架构与并发开发方案.md) | 目录、autoload 契约、信号表、文件所有权、Git 协议 |
 | 09 | [12 小时排期与验收](docs/pugc-preproduction/xinsheng/09-12小时排期与验收.md) | 里程碑、甘特、砍范围顺序、验收与提交清单 |
 | 10 | [美术资源需求清单](docs/pugc-preproduction/xinsheng/10-美术资源需求清单.md) | 56 项素材的 id/尺寸/优先级，占位图已生成 |
+| 11 | [音效资源需求清单](docs/pugc-preproduction/xinsheng/11-音效资源需求清单.md) | 36 项音频：已接入 16、待补 20 |
 | — | [系统策划案](docs/pugc-preproduction/xinsheng/systems/) | S0–S10 逐系统规则、边界、验收 |
 
 ## 关键设计决策（5 条，改它们要一起改文档）

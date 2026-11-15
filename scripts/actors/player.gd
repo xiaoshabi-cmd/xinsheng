@@ -82,10 +82,14 @@ func _voice() -> void:
 	_ring(def.radius, Color("#F2C14E"))
 
 func _peck() -> void:
-	if GameState.megaphone:
-		_drop_megaphone()
-		return
 	var target: Node = nearest_interactable()
+	if GameState.megaphone:
+		# 口衔时：挨着可敲物件就「用喇叭敲响它」，否则才是放下喇叭
+		if target is Prop:
+			target.interact(self)
+		else:
+			_drop_megaphone()
+		return
 	if target != null:
 		target.interact(self)
 

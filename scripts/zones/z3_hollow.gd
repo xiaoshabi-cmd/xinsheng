@@ -11,7 +11,7 @@ func _setup() -> void:
 	add_child(meg)
 
 	# 可录声源：空心木柱（DRUM）+ 洞内滴水（氛围）
-	add_source(Vector2(520, 520), AudioDirector.def_amb_drum)
+	add_prop(Vector2(520, 520), AudioDirector.def_peck_drum, "空心木柱", Color("#A9835B"), Vector2(44, 44), false, &"prop_hollow_wood")
 	add_source(Vector2(1000, 640), AudioDirector.def_amb_cave)
 
 	# 木闸 A（整宽横向，挡下层→中层；录 DRUM 回放打开）

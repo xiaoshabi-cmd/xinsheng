@@ -4,7 +4,7 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=8
+TOTAL=10
 STEP=1
 
 run_step() {
@@ -32,6 +32,12 @@ grep -q "PLAYTHROUGH OK" /tmp/xs_play.log || { echo "PLAYTHROUGH FAIL"; exit 1; 
 
 run_step "walk through gate" /tmp/xs_walk.log --quit-after 900 res://tests/walk_gate.tscn
 grep -q "WALK OK" /tmp/xs_walk.log || { echo "WALK FAIL"; exit 1; }
+
+run_step "record flow (敲击才可录)" /tmp/xs_rec.log --quit-after 600 res://tests/record_flow.tscn
+grep -q "RECORD OK" /tmp/xs_rec.log || { echo "RECORD FAIL"; exit 1; }
+
+run_step "Z5 录音通关" /tmp/xs_z5.log --quit-after 900 res://tests/z5_record.tscn
+grep -q "Z5 RECORD OK" /tmp/xs_z5.log || { echo "Z5 FAIL"; exit 1; }
 
 run_step "duet judge" /tmp/xs_duet.log --quit-after 200 res://tests/duet_test.tscn
 grep -q "DUET OK" /tmp/xs_duet.log || { echo "DUET FAIL"; exit 1; }

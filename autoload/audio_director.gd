@@ -43,10 +43,10 @@ func _build_defs() -> void:
 	def_chirp = _def(&"chirp", &"CHIRP", 0.45, 200.0, "res://resources/audio/sfx/sfx_chirp_short.wav", "鸣叫")
 	def_chirp_long = _def(&"chirp_long", &"CHIRP", 0.45, 200.0, "res://resources/audio/sfx/sfx_chirp_long.wav", "长鸣")
 	def_chirp_amp = _def(&"chirp_amp", &"CHIRP", 0.95, 480.0, "res://resources/audio/sfx/sfx_chirp_amp.wav", "扩音叫")
-	def_peck_drum = _def(&"peck_drum", &"DRUM", 0.70, 220.0, "res://resources/audio/sfx/sfx_drum_peck.wav", "空心木", false)
-	def_peck_click = _def(&"peck_click", &"CLICK", 0.70, 220.0, "res://resources/audio/sfx/sfx_click_peck.wav", "实心木", false)
-	def_peck_water = _def(&"peck_water", &"WATER", 0.70, 220.0, "res://resources/audio/sfx/sfx_water_peck.wav", "水", false)
-	def_peck_metal = _def(&"peck_metal", &"METAL", 0.70, 220.0, "res://resources/audio/sfx/sfx_metal_peck.wav", "铁皮", false)
+	def_peck_drum = _def(&"peck_drum", &"DRUM", 0.70, 220.0, "res://resources/audio/sfx/sfx_drum_peck.wav", "空心木", true)
+	def_peck_click = _def(&"peck_click", &"CLICK", 0.70, 220.0, "res://resources/audio/sfx/sfx_click_peck.wav", "实心木", true)
+	def_peck_water = _def(&"peck_water", &"WATER", 0.70, 220.0, "res://resources/audio/sfx/sfx_water_peck.wav", "水", true)
+	def_peck_metal = _def(&"peck_metal", &"METAL", 0.70, 220.0, "res://resources/audio/sfx/sfx_metal_peck.wav", "铁皮", true)
 	def_amb_drum = _def(&"amb_drum", &"DRUM", 0.50, 260.0, "res://resources/audio/amb/amb_drum_drone.wav", "空心木柱", true, 0.95, true)
 	def_amb_water = _def(&"amb_water", &"WATER", 0.50, 260.0, "res://resources/audio/amb/amb_stream.wav", "溪流", true, 0.90, true)
 	def_amb_metal = _def(&"amb_metal", &"METAL", 0.50, 260.0, "res://resources/audio/amb/amb_metal_hum.wav", "废铁皮", true, 0.85, true)
@@ -98,7 +98,7 @@ func emit_sound(def: SoundSourceDef, at: Vector2, intensity_override: float = -1
 	if def == null:
 		return null
 	var intensity := def.intensity if intensity_override < 0.0 else intensity_override
-	var ev := SoundEvent.new(def.print_name, intensity, at, def.radius, key)
+	var ev := SoundEvent.new(def.print_name, intensity, at, def.radius, key, def)
 	_play_at(def.stream, at, def.radius, intensity, BUS_WORLD)
 	SoundField.register_event(ev)
 	return ev
@@ -154,32 +154,31 @@ func start_recording(index: int) -> bool:
 	_recording = true
 	_rec_slot_index = index
 	_rec_start_usec = Time.get_ticks_usec()
-	_record_effect.set_recording_active(true)
 	EventBus.recording_started.emit(index)
 	return true
 
 func is_recording() -> bool:
 	return _recording
 
+## 录音 = 记住最近 6 秒内、你听得见的、最响的那一声（声纹快照）。
+## 不依赖 AudioEffectRecord：即使机器上录不到音频，玩法判定依然成立；
+## 回放用该声源自己的音色，因此「敲一下木头再录」才能真正录到木声。
 func stop_recording() -> RecordingSlot:
 	if not _recording:
 		return null
-	_record_effect.set_recording_active(false)
 	_recording = false
-	var wav := _record_effect.get_recording()
 	var dur := (Time.get_ticks_usec() - _rec_start_usec) / 1_000_000.0
-	var src := SoundField.nearest_recordable_source(3.0)
+	var cand := SoundField.recording_candidate()
 	var slot := RecordingSlot.new()
-	if wav == null or src.is_empty() or dur < 0.2:
+	if cand.is_empty() or dur < 0.1:
 		EventBus.recording_finished.emit(_rec_slot_index, slot)
 		return slot
-	var def: SoundSourceDef = src["def"]
-	slot.print_name = def.print_name
-	slot.quality = float(src["quality"])
-	slot.duration = dur
+	slot.print_name = StringName(str(cand["print_name"]))
+	slot.quality = float(cand["quality"])
+	slot.duration = minf(dur, 3.0)
 	slot.noisy = slot.quality < 0.50
-	slot.stream = wav
-	slot.label = def.label
+	slot.stream = cand["stream"]
+	slot.label = str(cand["label"])
 	GameState.set_slot(_rec_slot_index, slot)
 	EventBus.recording_finished.emit(_rec_slot_index, slot)
 	return slot
