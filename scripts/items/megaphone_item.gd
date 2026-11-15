@@ -6,7 +6,7 @@ extends Node2D
 
 func _ready() -> void:
 	add_to_group("interactable")
-	var vis := Placeholders.sprite(Color("#F2C14E"), Vector2(40, 40))
+	var vis := Art.sprite(&"prop_megaphone", "props", Color("#F2C14E"), Vector2(40, 40))
 	add_child(vis)
 	var tip := Label.new()
 	tip.text = "电喇叭"

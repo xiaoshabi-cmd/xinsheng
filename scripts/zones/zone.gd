@@ -25,7 +25,7 @@ func _setup() -> void:
 	pass
 
 func _build_background() -> void:
-	var bg := Placeholders.sprite(FLOOR, Vector2(1200, 640))
+	var bg := Art.sprite(&"env_floor", "env", FLOOR, Vector2(1200, 640))
 	bg.position = Vector2(640, 360)
 	add_child(bg)
 	var rim := Placeholders.sprite(BG, Vector2(1280, 720))
@@ -48,7 +48,7 @@ func _wall(center: Vector2, size: Vector2) -> void:
 	cs.shape = s
 	b.add_child(cs)
 	b.position = center
-	var vis := Placeholders.sprite(WALL, size)
+	var vis := Art.sprite(&"env_wall", "env", WALL, size)
 	vis.z_index = 5
 	b.add_child(vis)
 	add_child(b)
@@ -81,13 +81,15 @@ func add_exit(pos: Vector2, size: Vector2, target: StringName, spawn: StringName
 	vis.z_index = -1
 	a.add_child(vis)
 
-func add_prop(pos: Vector2, def: SoundSourceDef, label: String, color: Color, size := Vector2(48, 48), circle := false) -> Prop:
+func add_prop(pos: Vector2, def: SoundSourceDef, label: String, color: Color,
+		size := Vector2(48, 48), circle := false, art_id: StringName = &"") -> Prop:
 	var p := Prop.new()
 	p.def = def
 	p.label = label
 	p.color = color
 	p.size = size
 	p.circle = circle
+	p.art_id = art_id
 	p.position = pos
 	add_child(p)
 	return p
@@ -99,13 +101,15 @@ func add_source(pos: Vector2, def: SoundSourceDef) -> SoundSource:
 	add_child(s)
 	return s
 
-func add_puzzle(pos: Vector2, def: PuzzleNodeDef, color: Color, barrier := false, bsize := Vector2(96, 128), label := "") -> PuzzleNode:
+func add_puzzle(pos: Vector2, def: PuzzleNodeDef, color: Color, barrier := false,
+		bsize := Vector2(96, 128), label := "", art_id: StringName = &"") -> PuzzleNode:
 	var pz := PuzzleNode.new()
 	pz.def = def
 	pz.color = color
 	pz.barrier = barrier
 	pz.barrier_size = bsize
 	pz.label = label
+	pz.art_id = art_id
 	pz.position = pos
 	add_child(pz)
 	return pz

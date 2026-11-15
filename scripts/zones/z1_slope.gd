@@ -7,9 +7,9 @@ func _setup() -> void:
 	add_label(Vector2(120, 120), "WASD 移动 · J 鸣叫 · K 啄击", 15, Color("#9FB3AC"))
 
 	# 三个树桩（两个实心诱饵 + 一个空心）
-	add_prop(Vector2(420, 420), AudioDirector.def_peck_click, "实心树桩", Color("#6E6255"))
-	add_prop(Vector2(760, 360), AudioDirector.def_peck_click, "实心树桩", Color("#6E6255"))
-	var hollow := add_prop(Vector2(1000, 430), AudioDirector.def_peck_drum, "空心树桩", Color("#A9835B"))
+	add_prop(Vector2(420, 420), AudioDirector.def_peck_click, "实心树桩", Color("#6E6255"), Vector2(48, 48), false, &"prop_stump_solid")
+	add_prop(Vector2(760, 360), AudioDirector.def_peck_click, "实心树桩", Color("#6E6255"), Vector2(48, 48), false, &"prop_stump_solid")
+	var hollow := add_prop(Vector2(1000, 430), AudioDirector.def_peck_drum, "空心树桩", Color("#A9835B"), Vector2(48, 48), false, &"prop_stump_hollow")
 	# 空心桩画一个孔
 	var hole := Placeholders.sprite(Color("#0E1412"), Vector2(14, 14), true)
 	hole.position = Vector2(0, 0)
@@ -23,7 +23,7 @@ func _setup() -> void:
 	d.listen_radius = 320.0
 	d.one_shot = true
 	d.riddle = "它要更闷的声音"
-	add_puzzle(Vector2(1160, 360), d, Color("#3E5B47"), true, Vector2(60, 640), "藤蔓门")
+	add_puzzle(Vector2(1160, 360), d, Color("#3E5B47"), true, Vector2(60, 640), "藤蔓门", &"prop_vine_gate")
 
 	add_exit(Vector2(1225, 620), Vector2(40, 100), &"z2")
 

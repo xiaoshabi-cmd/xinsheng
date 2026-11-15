@@ -10,6 +10,7 @@ extends Node2D
 @export var barrier_size: Vector2 = Vector2(96, 128)
 @export var barrier_offset: Vector2 = Vector2.ZERO
 @export var show_hint_radius := true
+@export var art_id: StringName = &""
 
 var _active := true
 var _satisfied: Array[StringName] = []
@@ -23,7 +24,7 @@ func _ready() -> void:
 	add_to_group("puzzle")
 	if def == null:
 		def = PuzzleNodeDef.new()
-	_visual = Placeholders.sprite(color, Vector2(48, 48) if not barrier else barrier_size)
+	_visual = Art.sprite(art_id, "props", color, Vector2(48, 48) if not barrier else barrier_size)
 	_visual.modulate = Color(1, 1, 1, 0.9)
 	add_child(_visual)
 	if barrier:

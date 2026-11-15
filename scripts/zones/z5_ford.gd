@@ -24,10 +24,10 @@ func _setup() -> void:
 	d.window_s = 2.5
 	d.one_shot = false
 	d.hold_s = 12.0
-	ferry_stone = add_puzzle(Vector2(640, 420), d, Color("#7E8C93"))
+	ferry_stone = add_puzzle(Vector2(640, 420), d, Color("#7E8C93"), false, Vector2(96, 128), "", &"prop_ferry_stone")
 
 	# 藤桥视觉（在右侧河面）
-	bridge = Placeholders.sprite(Color("#A9835B"), Vector2(700, 48))
+	bridge = Art.sprite(&"prop_bridge", "props", Color("#A9835B"), Vector2(700, 48))
 	bridge.position = Vector2(990, 360)
 	bridge.visible = false
 	add_child(bridge)

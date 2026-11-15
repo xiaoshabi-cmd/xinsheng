@@ -22,9 +22,11 @@ func _build_collision() -> void:
 	add_child(cs)
 
 func _build_visual() -> void:
-	var body := Placeholders.sprite(Color("#F2C14E"), Vector2(32, 32), true)
+	var body := Art.sprite(&"actor_jiu", "characters", Color("#F2C14E"), Vector2(32, 32), true)
 	body.position = Vector2(0, -8)
 	add_child(body)
+	if Art.has(&"actor_jiu", "characters"):
+		return  # 正式立绘自带喙与翅膀
 	# 喙（粉色三角）
 	var beak := Polygon2D.new()
 	beak.polygon = PackedVector2Array([

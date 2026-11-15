@@ -14,14 +14,15 @@ func _setup() -> void:
 	_magpie = Node2D.new()
 	_magpie.position = Vector2(860, 240)
 	add_child(_magpie)
-	_magpie.add_child(Placeholders.sprite(Color("#1D2B27"), Vector2(44, 44), true))
-	var chest := Placeholders.sprite(Color("#E8F1EC"), Vector2(20, 24), true)
-	chest.position = Vector2(0, 4)
-	_magpie.add_child(chest)
-	for i in 3:
-		var tail := Placeholders.sprite(Color("#E58A9C"), Vector2(4, 30))
-		tail.position = Vector2(-10 + i * 6, 16)
-		_magpie.add_child(tail)
+	_magpie.add_child(Art.sprite(&"actor_ling", "characters", Color("#1D2B27"), Vector2(44, 44), true))
+	if not Art.has(&"actor_ling", "characters"):
+		var chest := Placeholders.sprite(Color("#E8F1EC"), Vector2(20, 24), true)
+		chest.position = Vector2(0, 4)
+		_magpie.add_child(chest)
+		for i in 3:
+			var tail := Placeholders.sprite(Color("#E58A9C"), Vector2(4, 30))
+			tail.position = Vector2(-10 + i * 6, 16)
+			_magpie.add_child(tail)
 	var nm := Label.new()
 	nm.text = "铃"
 	nm.add_theme_font_size_override("font_size", 14)
@@ -35,7 +36,7 @@ func _setup() -> void:
 		var h := Node2D.new()
 		h.position = pos
 		add_child(h)
-		h.add_child(Placeholders.sprite(Color("#E58A9C"), Vector2(20, 20), true))
+		h.add_child(Art.sprite(&"actor_hatchling", "characters", Color("#E58A9C"), Vector2(20, 20), true))
 
 	# 对唱判定
 	_judge = DuetJudge.new()

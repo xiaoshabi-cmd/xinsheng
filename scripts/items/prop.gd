@@ -7,12 +7,13 @@ extends Node2D
 @export var color: Color = Color("#A9835B")
 @export var size: Vector2 = Vector2(48, 48)
 @export var circle := false
+@export var art_id: StringName = &""
 
 var _cooldown_until := 0.0
 
 func _ready() -> void:
 	add_to_group("interactable")
-	add_child(Placeholders.sprite(color, size, circle))
+	add_child(Art.sprite(art_id, "props", color, size, circle))
 
 func get_interact_label() -> String:
 	return label if label != "" else (def.label if def else "")

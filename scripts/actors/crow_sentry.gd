@@ -8,10 +8,11 @@ var _fled := false
 
 func _ready() -> void:
 	add_to_group("crow")
-	add_child(Placeholders.sprite(Color("#4A5A66"), Vector2(36, 36), true))
-	var eye := Placeholders.sprite(Color("#E58A9C"), Vector2(6, 6), true)
-	eye.position = Vector2(10, -8)
-	add_child(eye)
+	add_child(Art.sprite(&"actor_crow_sentry", "characters", Color("#4A5A66"), Vector2(36, 36), true))
+	if not Art.has(&"actor_crow_sentry", "characters"):
+		var eye := Placeholders.sprite(Color("#E58A9C"), Vector2(6, 6), true)
+		eye.position = Vector2(10, -8)
+		add_child(eye)
 	EventBus.sound_emitted.connect(_on_sound)
 
 func _on_sound(ev: SoundEvent) -> void:

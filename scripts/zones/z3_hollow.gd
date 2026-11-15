@@ -22,7 +22,7 @@ func _setup() -> void:
 	d1.listen_radius = 260.0
 	d1.one_shot = true
 	d1.riddle = "它要更响的鼓声"
-	add_puzzle(Vector2(640, 420), d1, Color("#A9835B"), true, Vector2(1200, 60), "木闸")
+	add_puzzle(Vector2(640, 420), d1, Color("#A9835B"), true, Vector2(1200, 60), "木闸", &"prop_wood_gate")
 
 	# 石门 B（整宽横向，挡中层→顶层出口；DRUM+CHIRP 0.8s 内）
 	var d2 := PuzzleNodeDef.new()
@@ -33,6 +33,6 @@ func _setup() -> void:
 	d2.window_s = 0.8
 	d2.one_shot = true
 	d2.riddle = "鼓声与鸣叫要一起"
-	add_puzzle(Vector2(640, 140), d2, Color("#7E8C93"), true, Vector2(1200, 80), "石门")
+	add_puzzle(Vector2(640, 140), d2, Color("#7E8C93"), true, Vector2(1200, 80), "石门", &"prop_stone_door")
 
 	add_exit(Vector2(640, 60), Vector2(100, 30), &"z4")

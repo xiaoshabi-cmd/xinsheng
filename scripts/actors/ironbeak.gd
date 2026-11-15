@@ -19,12 +19,13 @@ func _ready() -> void:
 	cs.shape = s
 	_body.add_child(cs)
 	add_child(_body)
-	var vis := Placeholders.sprite(Color("#4A5A66"), Vector2(60, 60), true)
+	var vis := Art.sprite(&"actor_ironbeak", "characters", Color("#4A5A66"), Vector2(60, 60), true)
 	vis.position = Vector2(0, -10)
 	add_child(vis)
-	var eye := Placeholders.sprite(Color("#E58A9C"), Vector2(8, 8), true)
-	eye.position = Vector2(14, -16)
-	add_child(eye)
+	if not Art.has(&"actor_ironbeak", "characters"):
+		var eye := Placeholders.sprite(Color("#E58A9C"), Vector2(8, 8), true)
+		eye.position = Vector2(14, -16)
+		add_child(eye)
 	EventBus.sound_emitted.connect(_on_sound)
 
 func _on_sound(ev: SoundEvent) -> void:
