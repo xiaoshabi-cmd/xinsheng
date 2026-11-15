@@ -4,3 +4,8 @@ build/
 export/
 *.tmp
 *.log
+
+# 用户输入素材（截图体积大，不入库）
+prompt/*.png
+prompt/*.bmp
+prompt/*.import

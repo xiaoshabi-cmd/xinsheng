@@ -45,7 +45,7 @@ func _add(name: String, keys: Array) -> void:
 		InputMap.add_action(name)
 	for k in keys:
 		var ev := InputEventKey.new()
-		ev.physical_keycode = int(k)
+		ev.physical_keycode = k as Key
 		InputMap.action_add_event(name, ev)
 
 func bind_roots(world: Node2D, ui: CanvasLayer, fade: ColorRect) -> void:
@@ -71,6 +71,7 @@ func boot_to_main_menu() -> void:
 	_setup_ui()
 	_show_main_menu()
 	AudioDirector.fade_music(0.0)
+	_fade(0.0, 0.4)  # 必须把开局的黑幕淡出，否则一直黑屏
 
 func start_new_game() -> void:
 	GameState.reset_run(true)
