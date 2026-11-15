@@ -12,6 +12,8 @@ config_version=5
 
 config/name="心声都已变历史"
 run/main_scene="res://main.tscn"
+config/icon="res://icon.png"
+config/version="0.1.0"
 config/features=PackedStringArray("4.7")
 
 [autoload]
