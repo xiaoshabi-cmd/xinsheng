@@ -59,8 +59,10 @@ func add_spawn(name: String, pos: Vector2) -> void:
 	m.position = pos
 	get_node("Spawns").add_child(m)
 
-func add_exit(pos: Vector2, size: Vector2, target: StringName, spawn: StringName = &"spawn") -> void:
+func add_exit(pos: Vector2, size: Vector2, target: StringName, spawn: StringName = &"spawn",
+		art_id: StringName = &"prop_exit") -> Area2D:
 	var a := Area2D.new()
+	a.name = "Exit"
 	var cs := CollisionShape2D.new()
 	var s := RectangleShape2D.new()
 	s.size = size
@@ -70,16 +72,20 @@ func add_exit(pos: Vector2, size: Vector2, target: StringName, spawn: StringName
 	a.body_entered.connect(func(b: Node2D) -> void:
 		if b != GameState.player:
 			return
-		# 二次校验：Area2D 在换场景的瞬间会用上一帧的物理位置误报 body_entered，
-		# 玩家真正在出口附近才放行（否则会出现「过一关连跳两关」）。
 		if (b as Node2D).global_position.distance_to(a.global_position) > maxf(size.x, size.y):
 			return
 		SceneRouter.goto_zone(target, spawn)
 	)
 	add_child(a)
-	var vis := Placeholders.sprite(Color("#6FA8DC"), size)
+	# 出口视觉：图片接口（默认 prop_exit），等比缩放到出口尺寸 + 呼吸提示
+	var vis := Art.sprite_fit(art_id, "props", Color("#6FA8DC"), size)
+	vis.name = "Visual"
 	vis.z_index = -1
 	a.add_child(vis)
+	var pulse := vis.create_tween().set_loops()
+	pulse.tween_property(vis, "modulate:a", 0.55, 1.0).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(vis, "modulate:a", 1.0, 1.0).set_trans(Tween.TRANS_SINE)
+	return a
 
 func add_prop(pos: Vector2, def: SoundSourceDef, label: String, color: Color,
 		size := Vector2(48, 48), circle := false, art_id: StringName = &"") -> Prop:

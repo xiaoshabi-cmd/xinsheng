@@ -18,6 +18,7 @@ var _first_match_usec := 0
 var _body: StaticBody2D = null
 var _shape: CollisionShape2D = null
 var _visual: Sprite2D = null
+var _visual_home := Vector2.ZERO
 var _open_tween: Tween = null
 var _last_reject_usec := -1_000_000
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_visual = Art.sprite(art_id, "props", color, Vector2(48, 48) if not barrier else barrier_size)
 	_visual.modulate = Color(1, 1, 1, 0.9)
 	add_child(_visual)
+	_visual_home = _visual.position
 	if barrier:
 		_body = StaticBody2D.new()
 		_shape = CollisionShape2D.new()
@@ -135,7 +137,16 @@ func _open() -> void:
 	_open_tween = create_tween()
 	if barrier and _shape:
 		_shape.set_deferred("disabled", true)
-		_open_tween.tween_property(_visual, "modulate:a", 0.0, 0.4)
+		# 门是「打开」不是「消失」：横向门向上抬起、竖向门沉入地下，同时淡出
+		var slide := Vector2.ZERO
+		if barrier_size.x >= barrier_size.y:
+			slide = Vector2(0, -barrier_size.y * 0.95)
+		else:
+			slide = Vector2(0, barrier_size.y * 0.95)
+		_open_tween.tween_property(_visual, "position", _visual_home + slide, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_open_tween.parallel().tween_property(_visual, "modulate:a", 0.0, 0.5)
+	else:
+		_open_tween.tween_property(_visual, "modulate:a", 0.25, 0.3)
 	if def.hold_s > 0.0:
 		_open_tween.tween_interval(def.hold_s)
 		_open_tween.tween_callback(_close)
@@ -143,6 +154,7 @@ func _open() -> void:
 func _close() -> void:
 	_active = true
 	if _visual:
+		_visual.position = _visual_home
 		_visual.modulate = Color(1, 1, 1, 0.9)
 	if barrier and _shape:
 		_shape.set_deferred("disabled", false)

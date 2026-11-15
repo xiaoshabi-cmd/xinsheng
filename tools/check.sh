@@ -4,7 +4,7 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=18
+TOTAL=19
 STEP=1
 
 run_step() {
@@ -35,6 +35,9 @@ grep -q "ENDING OK" /tmp/xs_end.log || { echo "ENDING FAIL"; exit 1; }
 
 run_step "playthrough Z1-Z6" /tmp/xs_play.log --quit-after 1000000 res://tests/playthrough.tscn
 grep -q "PLAYTHROUGH OK" /tmp/xs_play.log || { echo "PLAYTHROUGH FAIL"; exit 1; }
+
+run_step "river + art interface" /tmp/xs_river.log --quit-after 1000000 res://tests/river_gate.tscn
+grep -q "RIVER OK" /tmp/xs_river.log || { echo "RIVER FAIL"; exit 1; }
 
 run_step "walk through gate" /tmp/xs_walk.log --quit-after 1000000 res://tests/walk_gate.tscn
 grep -q "WALK OK" /tmp/xs_walk.log || { echo "WALK FAIL"; exit 1; }

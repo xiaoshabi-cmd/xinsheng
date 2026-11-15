@@ -25,3 +25,11 @@ static func sprite(id: StringName, category: String, fallback_color: Color, size
 	s.texture = tex(id, category, fallback_color, size, circle)
 	s.centered = true
 	return s
+
+## 把图片等比缩放到目标尺寸（美术不需要再对齐像素，任何尺寸的图都能用）
+static func sprite_fit(id: StringName, category: String, fallback_color: Color, size: Vector2, circle := false) -> Sprite2D:
+	var s := sprite(id, category, fallback_color, size, circle)
+	var ts := s.texture.get_size() if s.texture != null else Vector2.ZERO
+	if ts.x > 0.0 and ts.y > 0.0:
+		s.scale = size / ts
+	return s

@@ -44,10 +44,10 @@ func _run() -> void:
 	if s0 == null or s0.print_name != &"DRUM":
 		fails.append("drum")
 
-	var p1 := await _rec(player, Vector2(1000, 260), 1)
+	var p1 := await _rec(player, Vector2(1010, 210), 1)
 	if p1 != "WATER":
 		fails.append("water:" + p1)
-	var p2 := await _rec(player, Vector2(1040, 620), 2)
+	var p2 := await _rec(player, Vector2(960, 620), 2)
 	if p2 != "METAL":
 		fails.append("metal:" + p2)
 
