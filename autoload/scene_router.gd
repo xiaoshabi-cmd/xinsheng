@@ -92,6 +92,10 @@ func goto_zone(zone_id: StringName, spawn_id: StringName = &"spawn") -> void:
 		if path == "":
 			path = ZONES["z1"]
 		var scene: PackedScene = load(path)
+		# 关键：建新场景前先把玩家挪出所有出口范围。
+		# 否则新场景出口若与旧场景出口同坐标，Area2D 会在创建瞬间误判重叠而连跳两关。
+		if player != null and is_instance_valid(player):
+			(player as Node2D).global_position = Vector2(-10000, -10000)
 		current_zone = scene.instantiate()
 		world_root.add_child(current_zone)
 		_spawn_player(spawn_id)
@@ -109,9 +113,9 @@ func _spawn_player(spawn_id: StringName) -> void:
 		player = pscene.instantiate()
 		world_root.add_child(player)
 		AudioDirector.set_listener(player as Node2D)
-	else:
+	elif player.get_parent() != world_root:
 		world_root.add_child(player)
-		world_root.move_child(player, world_root.get_child_count() - 1)
+	world_root.move_child(player, world_root.get_child_count() - 1)
 	var pos := Vector2(160, 600)
 	var marker: Node = current_zone.get_node_or_null("Spawns/" + String(spawn_id)) if current_zone else null
 	if marker == null and current_zone:

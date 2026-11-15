@@ -68,11 +68,15 @@ func add_exit(pos: Vector2, size: Vector2, target: StringName, spawn: StringName
 	a.add_child(cs)
 	a.position = pos
 	a.body_entered.connect(func(b: Node2D) -> void:
-		if b == GameState.player:
-			SceneRouter.goto_zone(target, spawn)
+		if b != GameState.player:
+			return
+		# 二次校验：Area2D 在换场景的瞬间会用上一帧的物理位置误报 body_entered，
+		# 玩家真正在出口附近才放行（否则会出现「过一关连跳两关」）。
+		if (b as Node2D).global_position.distance_to(a.global_position) > maxf(size.x, size.y):
+			return
+		SceneRouter.goto_zone(target, spawn)
 	)
 	add_child(a)
-	# 出口视觉
 	var vis := Placeholders.sprite(Color("#6FA8DC"), size)
 	vis.z_index = -1
 	a.add_child(vis)
