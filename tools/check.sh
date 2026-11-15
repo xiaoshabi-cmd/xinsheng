@@ -4,7 +4,7 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=12
+TOTAL=14
 STEP=1
 
 run_step() {
@@ -41,6 +41,12 @@ grep -q "Z5 RECORD OK" /tmp/xs_z5.log || { echo "Z5 FAIL"; exit 1; }
 
 run_step "duet judge" /tmp/xs_duet.log --quit-after 200 res://tests/duet_test.tscn
 grep -q "DUET OK" /tmp/xs_duet.log || { echo "DUET FAIL"; exit 1; }
+
+run_step "audio assets (36 WAV)" /tmp/xs_audio.log --quit-after 300 res://tests/audio_check.tscn
+grep -q "AUDIO OK" /tmp/xs_audio.log || { echo "AUDIO FAIL"; exit 1; }
+
+run_step "slot overwrite (满槽选择)" /tmp/xs_slot.log --quit-after 600 res://tests/slot_overwrite.tscn
+grep -q "SLOT OK" /tmp/xs_slot.log || { echo "SLOT FAIL"; exit 1; }
 
 run_step "megaphone dialogue once" /tmp/xs_mega.log --quit-after 400 res://tests/megaphone_once.tscn
 grep -q "MEGAPHONE OK" /tmp/xs_mega.log || { echo "MEGAPHONE FAIL"; exit 1; }

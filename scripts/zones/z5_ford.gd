@@ -4,6 +4,7 @@ extends Zone
 var ferry_stone: PuzzleNode
 var bridge: Sprite2D
 var exit_area: Area2D
+var _was_bridge_open := false
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(160, 600)
@@ -58,6 +59,9 @@ func _make_exit(pos: Vector2, size: Vector2, target: StringName) -> Area2D:
 
 func _process(_delta: float) -> void:
 	var open := ferry_stone != null and ferry_stone.is_open()
+	if open and not _was_bridge_open and bridge != null:
+		AudioDirector.play_cue_at(&"sfx_bridge_grow", bridge.global_position, 700.0, -4.0)
+	_was_bridge_open = open
 	if bridge != null:
 		bridge.visible = open
 	if exit_area != null:

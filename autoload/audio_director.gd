@@ -10,6 +10,31 @@ const BUS_UI := "UI"
 
 const MAX_RECORD_S := 3.0
 
+## 20 个「一次性提示音」：机关开启/拒绝、UI、录音键、哨鸦/铁喙、结局曲。
+## 缺失时静默（ResourceLoader.exists 检查），不依赖文件一定存在。
+const CUE_PATHS := {
+	&"sfx_pickup": "res://resources/audio/sfx/sfx_pickup.wav",
+	&"sfx_error": "res://resources/audio/sfx/sfx_error.wav",
+	&"sfx_gate_open": "res://resources/audio/sfx/sfx_gate_open.wav",
+	&"sfx_vine_retract": "res://resources/audio/sfx/sfx_vine_retract.wav",
+	&"sfx_flower_bloom": "res://resources/audio/sfx/sfx_flower_bloom.wav",
+	&"sfx_stone_activate": "res://resources/audio/sfx/sfx_stone_activate.wav",
+	&"sfx_bridge_grow": "res://resources/audio/sfx/sfx_bridge_grow.wav",
+	&"sfx_record_start": "res://resources/audio/sfx/sfx_record_start.wav",
+	&"sfx_record_stop": "res://resources/audio/sfx/sfx_record_stop.wav",
+	&"sfx_slot_play": "res://resources/audio/sfx/sfx_slot_play.wav",
+	&"ui_click": "res://resources/audio/sfx/ui_click.wav",
+	&"ui_hover": "res://resources/audio/sfx/ui_hover.wav",
+	&"ui_back": "res://resources/audio/sfx/ui_back.wav",
+	&"sfx_crow_flap": "res://resources/audio/sfx/sfx_crow_flap.wav",
+	&"sfx_crow_screech": "res://resources/audio/sfx/sfx_crow_screech.wav",
+	&"sfx_ironbeak_roar": "res://resources/audio/sfx/sfx_ironbeak_roar.wav",
+	&"sfx_ironbeak_flee": "res://resources/audio/sfx/sfx_ironbeak_flee.wav",
+	&"amb_heartbeat": "res://resources/audio/amb/amb_heartbeat.wav",
+	&"bgm_ending_good": "res://resources/audio/bgm/bgm_ending_good.wav",
+	&"bgm_ending_bad": "res://resources/audio/bgm/bgm_ending_bad.wav",
+}
+
 # 玩家侧发声定义（05 §2 声事件表）
 var def_chirp: SoundSourceDef
 var def_chirp_long: SoundSourceDef
@@ -20,7 +45,6 @@ var def_peck_water: SoundSourceDef
 var def_peck_metal: SoundSourceDef
 
 # 可录环境声源定义
-var def_amb_drum: SoundSourceDef
 var def_amb_water: SoundSourceDef
 var def_amb_metal: SoundSourceDef
 var def_amb_insects: SoundSourceDef
@@ -33,6 +57,7 @@ var _rec_slot_index := 0
 var _rec_start_usec := 0
 var _listener: Node2D = null
 var _pool: Array[AudioStreamPlayer] = []
+var _cues: Dictionary = {}
 
 func _ready() -> void:
 	setup_buses()
@@ -47,21 +72,30 @@ func _build_defs() -> void:
 	def_peck_click = _def(&"peck_click", &"CLICK", 0.70, 220.0, "res://resources/audio/sfx/sfx_click_peck.wav", "实心木", true)
 	def_peck_water = _def(&"peck_water", &"WATER", 0.70, 220.0, "res://resources/audio/sfx/sfx_water_peck.wav", "水", true)
 	def_peck_metal = _def(&"peck_metal", &"METAL", 0.70, 220.0, "res://resources/audio/sfx/sfx_metal_peck.wav", "铁皮", true)
-	def_amb_drum = _def(&"amb_drum", &"DRUM", 0.50, 260.0, "res://resources/audio/amb/amb_drum_drone.wav", "空心木柱", true, 0.95, true)
-	def_amb_water = _def(&"amb_water", &"WATER", 0.50, 260.0, "res://resources/audio/amb/amb_stream.wav", "溪流", true, 0.90, true)
-	def_amb_metal = _def(&"amb_metal", &"METAL", 0.50, 260.0, "res://resources/audio/amb/amb_metal_hum.wav", "废铁皮", true, 0.85, true)
-	def_amb_insects = _def(&"amb_insects", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_insects.wav", "虫鸣", true, 0.90, true)
-	def_amb_cave = _def(&"amb_cave", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_cave.wav", "滴水", true, 0.90, true)
-	def_magpie = _def(&"magpie", &"MAGPIE", 0.50, 260.0, "res://resources/audio/amb/magpie_3notes.wav", "喜鹊之歌", true, 0.90, true)
+	# 环境循环：radius 260 继续用于录音 Q；play_radius 放大到 900–1200，
+	# 让玩家在房间另一头也能听到虫鸣/水声/铁皮嗡鸣（距离衰减仍在）。
+	def_amb_water = _def(&"amb_water", &"WATER", 0.50, 260.0, "res://resources/audio/amb/amb_stream.wav", "溪流", true, 0.90, true, 1400.0)
+	def_amb_metal = _def(&"amb_metal", &"METAL", 0.50, 260.0, "res://resources/audio/amb/amb_metal_hum.wav", "废铁皮", true, 0.85, true, 1400.0)
+	def_amb_insects = _def(&"amb_insects", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_insects.wav", "虫鸣", true, 0.90, true, 1000.0)
+	def_amb_cave = _def(&"amb_cave", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_cave.wav", "滴水", true, 0.90, true, 1600.0)
+	def_magpie = _def(&"magpie", &"MAGPIE", 0.50, 260.0, "res://resources/audio/amb/magpie_3notes.wav", "喜鹊之歌", true, 0.90, true, 1300.0)
+	_load_cues()
+
+func _load_cues() -> void:
+	for id: StringName in CUE_PATHS:
+		var path: String = CUE_PATHS[id]
+		if ResourceLoader.exists(path):
+			_cues[id] = load(path)
 
 func _def(id: StringName, print_name: StringName, intensity: float, radius: float,
 		path: String, label: String, recordable: bool = true, cap: float = 0.95,
-		loop: bool = false) -> SoundSourceDef:
+		loop: bool = false, play_radius: float = 0.0) -> SoundSourceDef:
 	var d := SoundSourceDef.new()
 	d.id = id
 	d.print_name = print_name
 	d.intensity = intensity
 	d.radius = radius
+	d.play_radius = play_radius
 	d.recordable = recordable
 	d.quality_cap = cap
 	d.label = label
@@ -129,6 +163,36 @@ func _release(p: AudioStreamPlayer) -> void:
 		p.stop()
 		p.stream = null
 		_pool.append(p)
+
+## 播放一个一次性提示音（UI / 机关 / 敌对生物）。缺失时静默。
+func play_cue(id: StringName, volume_db: float = 0.0, bus: String = BUS_WORLD, pitch: float = 1.0) -> void:
+	var stream: AudioStream = _cues.get(id)
+	if stream == null:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.bus = bus
+	p.volume_db = volume_db
+	p.pitch_scale = pitch
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(p)
+	p.finished.connect(p.queue_free, CONNECT_ONE_SHOT)
+	p.play()
+
+## UI 按钮专用（走 UI 总线，默认比世界声轻 6 dB）。
+func play_ui(id: StringName, volume_db: float = -6.0) -> void:
+	play_cue(id, volume_db, BUS_UI)
+
+## 带距离衰减的世界提示音（机关/敌人）。radius 内线性平方衰减。
+func play_cue_at(id: StringName, at: Vector2, radius: float = 320.0,
+		volume_db: float = 0.0, bus: String = BUS_WORLD) -> void:
+	var vol := 1.0
+	if _listener != null:
+		var d := _listener.global_position.distance_to(at)
+		vol = maxf(0.0, 1.0 - d / radius) ** 2
+	if vol <= 0.001:
+		return
+	play_cue(id, volume_db + linear_to_db(vol), bus)
 
 ## 距离衰减音量（供他处显示/判断）
 func distance_volume(at: Vector2, radius: float) -> float:

@@ -40,7 +40,7 @@ func _build_visual() -> void:
 	add_child(wing)
 
 func _physics_process(delta: float) -> void:
-	if GameState.in_dialogue:
+	if GameState.in_dialogue or GameState.in_ui:
 		velocity = Vector2.ZERO
 		return
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	_chirp_cd = maxf(0.0, _chirp_cd - delta)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if GameState.in_dialogue:
+	if GameState.in_dialogue or GameState.in_ui:
 		if event.is_action_pressed("pause"):
 			SceneRouter.request_pause(true)
 		return
@@ -104,12 +104,23 @@ func _record() -> void:
 		return
 	if AudioDirector.is_recording():
 		AudioDirector.stop_recording()
-	else:
-		var idx := _first_empty_slot()
-		AudioDirector.start_recording(idx)
-		_ring(200.0, Color("#6FD3A8"))
+		AudioDirector.play_ui(&"sfx_record_stop", -5.0)
+		return
+	var idx := _first_empty_slot()
+	if idx >= 0:
+		if AudioDirector.start_recording(idx):
+			AudioDirector.play_ui(&"sfx_record_start", -5.0)
+			_ring(200.0, Color("#6FD3A8"))
+		return
+	# 3 槽全满：先让玩家选要覆盖哪一格，再开始录音
+	SceneRouter.show_slot_select(func(choice: int) -> void:
+		if AudioDirector.start_recording(choice):
+			AudioDirector.play_ui(&"sfx_record_start", -5.0)
+			_ring(200.0, Color("#6FD3A8"))
+	)
 
 func _play(index: int) -> void:
+	AudioDirector.play_ui(&"sfx_slot_play", -8.0)
 	var slot: RecordingSlot = GameState.get_slot(index)
 	if slot != null and not slot.is_empty():
 		AudioDirector.play_slot(index, global_position)
@@ -122,7 +133,7 @@ func _first_empty_slot() -> int:
 		var s: RecordingSlot = GameState.get_slot(i)
 		if s == null or s.is_empty():
 			return i
-	return 0
+	return -1  # 全满
 
 func nearest_interactable() -> Node:
 	var best: Node = null

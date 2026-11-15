@@ -11,6 +11,7 @@ const ENDINGS := {
 
 var _title: Label
 var _sub: Label
+var _bgm: AudioStreamPlayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -42,11 +43,18 @@ func _ready() -> void:
 	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_sub)
 
+	_bgm = AudioStreamPlayer.new()
+	_bgm.bus = "Music"
+	add_child(_bgm)
+
 	var b := Button.new()
 	b.text = "回主菜单"
 	b.custom_minimum_size = Vector2(240, 48)
 	b.add_theme_font_size_override("font_size", 18)
-	b.pressed.connect(func() -> void: SceneRouter.boot_to_main_menu())
+	b.pressed.connect(func() -> void:
+		AudioDirector.play_ui(&"ui_click", -6.0)
+		SceneRouter.boot_to_main_menu())
+	b.mouse_entered.connect(func() -> void: AudioDirector.play_ui(&"ui_hover", -10.0))
 	v.add_child(b)
 
 func show_ending(id: String) -> void:
@@ -54,3 +62,8 @@ func show_ending(id: String) -> void:
 	_title.text = d["title"]
 	_sub.text = d["sub"]
 	visible = true
+	var path := "res://resources/audio/bgm/bgm_ending_good.wav" if id == "good" else "res://resources/audio/bgm/bgm_ending_bad.wav"
+	if ResourceLoader.exists(path):
+		_bgm.stream = load(path)
+		_bgm.play()
+		AudioDirector.fade_music(0.0, 0.3)

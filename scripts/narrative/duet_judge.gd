@@ -18,6 +18,7 @@ signal finished(summary: Dictionary)
 
 var _song_player: AudioStreamPlayer
 var _sustain: AudioStreamPlayer
+var _heartbeat: AudioStreamPlayer
 
 var _round := 0
 var _attempt := 0
@@ -40,12 +41,22 @@ func _ready() -> void:
 	_sustain.bus = "World"
 	_sustain.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_sustain)
+	_heartbeat = AudioStreamPlayer.new()
+	_heartbeat.bus = "World"
+	_heartbeat.process_mode = Node.PROCESS_MODE_ALWAYS
+	if ResourceLoader.exists("res://resources/audio/amb/amb_heartbeat.wav"):
+		_heartbeat.stream = load("res://resources/audio/amb/amb_heartbeat.wav")
+		if _heartbeat.stream is AudioStreamWAV:
+			(_heartbeat.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	add_child(_heartbeat)
 
 func start() -> void:
 	GameState.in_duet = true
 	_round = 0
 	_passed_rounds = 0
 	_cheated = false
+	if _heartbeat.stream != null:
+		_heartbeat.play()
 	_do_round()
 
 func _do_round() -> void:
@@ -163,6 +174,7 @@ func _finish() -> void:
 	GameState.in_duet = false
 	_sustain.stop()
 	_song_player.stop()
+	_heartbeat.stop()
 	var ending_id := "bad_silent"
 	if _cheated:
 		ending_id = "bad_scare"

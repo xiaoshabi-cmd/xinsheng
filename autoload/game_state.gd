@@ -12,6 +12,7 @@ var last_spawn: StringName = &"default"
 var player: Node = null               # 当前玩家节点（SceneRouter 注入）
 var in_duet: bool = false             # 对唱进行中（由 DuetJudge 接管 J 发声）
 var in_dialogue: bool = false          # 对话气泡显示中（锁定移动与操作）
+var in_ui: bool = false                 # 槽位选择等模态 UI 打开中（锁定操作）
 
 func _ready() -> void:
 	for i in SLOT_COUNT:

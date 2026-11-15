@@ -87,6 +87,8 @@ func continue_game() -> void:
 func goto_zone(zone_id: StringName, spawn_id: StringName = &"spawn") -> void:
 	_fade(1.0, 0.3, func() -> void:
 		_clear_zone()
+		if _menu_screen != null and _menu_screen.has_method("stop_music"):
+			_menu_screen.stop_music()
 		_hide_menu()
 		var path: String = ZONES.get(String(zone_id), "")
 		if path == "":
@@ -148,6 +150,8 @@ func play_cutscene(cutscene_id: StringName) -> void:
 	EventBus.cutscene_requested.emit(cutscene_id)
 
 func play_ending(ending_id: StringName) -> void:
+	if _menu_screen != null and _menu_screen.has_method("stop_music"):
+		_menu_screen.stop_music()
 	EventBus.ending_requested.emit(ending_id)
 	if _ending_overlay == null:
 		var s: PackedScene = load("res://scenes/ui/ending_overlay.tscn")
@@ -169,13 +173,31 @@ func _setup_ui() -> void:
 	if ui_root.get_node_or_null("DialogueBox") == null:
 		var db: PackedScene = load("res://scenes/ui/dialogue_box.tscn")
 		ui_root.add_child(db.instantiate())
+	if ui_root.get_node_or_null("SlotSelect") == null:
+		var ss: PackedScene = load("res://scenes/ui/slot_select.tscn")
+		ui_root.add_child(ss.instantiate())
+
+## 3 槽全满时，让玩家选择覆盖哪一格（on_pick 收到 0/1/2）
+func show_slot_select(on_pick: Callable) -> void:
+	if ui_root == null:
+		on_pick.call(0)  # 无 UI 兜底：覆盖 0 号槽
+		return
+	var ss := ui_root.get_node_or_null("SlotSelect")
+	if ss != null and ss.has_method("open"):
+		ss.open(on_pick)
 
 func _show_main_menu() -> void:
+	# 离开结局画面时释放结局 BGM，避免回菜单后两层音乐叠在一起
+	if _ending_overlay != null and is_instance_valid(_ending_overlay):
+		_ending_overlay.queue_free()
+		_ending_overlay = null
 	if _menu_screen == null:
 		var m_scene: PackedScene = load("res://scenes/ui/main_menu.tscn")
 		_menu_screen = m_scene.instantiate()
 		ui_root.add_child(_menu_screen)
 	_menu_screen.visible = true
+	if _menu_screen.has_method("play_music"):
+		_menu_screen.play_music()
 
 func _hide_menu() -> void:
 	if _menu_screen != null:

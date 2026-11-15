@@ -22,7 +22,7 @@ func _ready() -> void:
 
 	EventBus.state_changed.connect(_on_state)
 	EventBus.slot_changed.connect(func(_i: int, _s: RecordingSlot) -> void: _refresh_slots())
-	EventBus.recording_started.connect(func(_i: int) -> void: _record_label.text = "● 录音中…")
+	EventBus.recording_started.connect(func(i: int) -> void: _record_label.text = "● 录音中 → %d 号槽" % (i + 1))
 	EventBus.recording_finished.connect(func(_i: int, _s: RecordingSlot) -> void: _record_label.text = "")
 	EventBus.megaphone_equipped.connect(func(_on: bool) -> void: _refresh_slots())
 

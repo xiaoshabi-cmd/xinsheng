@@ -1,0 +1,597 @@
+{
+ "version": 1,
+ "provider": "Freesound",
+ "fetched": "2026-11-15",
+ "sources": {
+  "233255": {
+   "id": 233255,
+   "title": "Single Bird Chirp",
+   "author": "alegemaate",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/alegemaate/sounds/233255/",
+   "preview": "https://cdn.freesound.org/previews/233/233255_2531187-hq.mp3",
+   "duration": 0.309252
+  },
+  "511094": {
+   "id": 511094,
+   "title": "Happy Bird Singing",
+   "author": "se2001",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/se2001/sounds/511094/",
+   "preview": "https://cdn.freesound.org/previews/511/511094_8472935-hq.mp3",
+   "duration": 2.64528
+  },
+  "182507": {
+   "id": 182507,
+   "title": "Bird Chirp",
+   "author": "swiftoid",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/swiftoid/sounds/182507/",
+   "preview": "https://cdn.freesound.org/previews/182/182507_854782-hq.mp3",
+   "duration": 4.72781
+  },
+  "231302": {
+   "id": 231302,
+   "title": "Magpie - 01.wav",
+   "author": "Metalman101",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Metalman101/sounds/231302/",
+   "preview": "https://cdn.freesound.org/previews/231/231302_2210464-hq.mp3",
+   "duration": 5.21812
+  },
+  "689398": {
+   "id": 689398,
+   "title": "Magpie Calls",
+   "author": "RICHERlandTV",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/RICHERlandTV/sounds/689398/",
+   "preview": "https://cdn.freesound.org/previews/689/689398_3450800-hq.mp3",
+   "duration": 12.58
+  },
+  "707267": {
+   "id": 707267,
+   "title": "Magpie call",
+   "author": "carthny",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/carthny/sounds/707267/",
+   "preview": "https://cdn.freesound.org/previews/707/707267_8383609-hq.mp3",
+   "duration": 8.11209
+  },
+  "840063": {
+   "id": 840063,
+   "title": "Magpie Bird sound",
+   "author": "sobuj34567",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/sobuj34567/sounds/840063/",
+   "preview": "https://cdn.freesound.org/previews/840/840063_17748730-hq.mp3",
+   "duration": 22.4073
+  },
+  "555096": {
+   "id": 555096,
+   "title": "Eurasian Magpie Calling",
+   "author": "naturenotesuk",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/naturenotesuk/sounds/555096/",
+   "preview": "https://cdn.freesound.org/previews/555/555096_7455632-hq.mp3",
+   "duration": 43.9703
+  },
+  "364704": {
+   "id": 364704,
+   "title": "Hit Wood Hollow",
+   "author": "alegemaate",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/alegemaate/sounds/364704/",
+   "preview": "https://cdn.freesound.org/previews/364/364704_2531187-hq.mp3",
+   "duration": 0.260567
+  },
+  "442537": {
+   "id": 442537,
+   "title": "TreeChop_HollowTonal.wav",
+   "author": "super8ude",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/super8ude/sounds/442537/",
+   "preview": "https://cdn.freesound.org/previews/442/442537_5919500-hq.mp3",
+   "duration": 0.751338
+  },
+  "610007": {
+   "id": 610007,
+   "title": "Wooden Log Hit 9",
+   "author": "deadrobotmusic",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/deadrobotmusic/sounds/610007/",
+   "preview": "https://cdn.freesound.org/previews/610/610007_11532701-hq.mp3",
+   "duration": 1.36435
+  },
+  "742356": {
+   "id": 742356,
+   "title": "SingleKnock_Wood",
+   "author": "NoisyRedFox",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/NoisyRedFox/sounds/742356/",
+   "preview": "https://cdn.freesound.org/previews/742/742356_14357801-hq.mp3",
+   "duration": 0.203175
+  },
+  "522111": {
+   "id": 522111,
+   "title": "log-wood-timber-knock-hit.wav",
+   "author": "LeavidenceDesign",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/LeavidenceDesign/sounds/522111/",
+   "preview": "https://cdn.freesound.org/previews/522/522111_1055146-hq.mp3",
+   "duration": 0.367875
+  },
+  "273870": {
+   "id": 273870,
+   "title": "water drop 1.aif",
+   "author": "beskhu",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/beskhu/sounds/273870/",
+   "preview": "https://cdn.freesound.org/previews/273/273870_1031833-hq.mp3",
+   "duration": 0.382404
+  },
+  "873025": {
+   "id": 873025,
+   "title": "Water_Drip_UI-03",
+   "author": "SignatureSoundsOrg",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/SignatureSoundsOrg/sounds/873025/",
+   "preview": "https://cdn.freesound.org/previews/873/873025_19205925-hq.mp3",
+   "duration": 0.215604
+  },
+  "519991": {
+   "id": 519991,
+   "title": "waterDrop.mp3",
+   "author": "casstway",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/casstway/sounds/519991/",
+   "preview": "https://cdn.freesound.org/previews/519/519991_11297324-hq.mp3",
+   "duration": 0.594063
+  },
+  "171246": {
+   "id": 171246,
+   "title": "MetalClank2",
+   "author": "Oddworld",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Oddworld/sounds/171246/",
+   "preview": "https://cdn.freesound.org/previews/171/171246_339378-hq.mp3",
+   "duration": 0.718163
+  },
+  "406562": {
+   "id": 406562,
+   "title": "hit - metallic 01.wav",
+   "author": "Anthousai",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Anthousai/sounds/406562/",
+   "preview": "https://cdn.freesound.org/previews/406/406562_5923045-hq.mp3",
+   "duration": 0.6775
+  },
+  "855096": {
+   "id": 855096,
+   "title": "Unusual Crow Caw Call 2",
+   "author": "qubodup",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/qubodup/sounds/855096/",
+   "preview": "https://cdn.freesound.org/previews/855/855096_71257-hq.mp3",
+   "duration": 0.423583
+  },
+  "813115": {
+   "id": 813115,
+   "title": "Crow Caw",
+   "author": "qubodup",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/qubodup/sounds/813115/",
+   "preview": "https://cdn.freesound.org/previews/813/813115_71257-hq.mp3",
+   "duration": 0.632494
+  },
+  "741366": {
+   "id": 741366,
+   "title": "Hooded Crow: Cawing",
+   "author": "Mish7913",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Mish7913/sounds/741366/",
+   "preview": "https://cdn.freesound.org/previews/741/741366_16104671-hq.mp3",
+   "duration": 4.79099
+  },
+  "405552": {
+   "id": 405552,
+   "title": "Flapping wings of a bird",
+   "author": "Raclure",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Raclure/sounds/405552/",
+   "preview": "https://cdn.freesound.org/previews/405/405552_6436863-hq.mp3",
+   "duration": 0.699501
+  },
+  "655322": {
+   "id": 655322,
+   "title": "bird wings flapping.wav",
+   "author": "21100495",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/21100495/sounds/655322/",
+   "preview": "https://cdn.freesound.org/previews/655/655322_13723333-hq.mp3",
+   "duration": 11.2316
+  },
+  "132871": {
+   "id": 132871,
+   "title": "Monster Low Roar.wav",
+   "author": "ecfike",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/ecfike/sounds/132871/",
+   "preview": "https://cdn.freesound.org/previews/132/132871_2337290-hq.mp3",
+   "duration": 7.28615
+  },
+  "497056": {
+   "id": 497056,
+   "title": "Low Monster Roar",
+   "author": "Robson220pl",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Robson220pl/sounds/497056/",
+   "preview": "https://cdn.freesound.org/previews/497/497056_4444010-hq.mp3",
+   "duration": 4.41615
+  },
+  "815482": {
+   "id": 815482,
+   "title": "monster growl",
+   "author": "pyth0n11",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/pyth0n11/sounds/815482/",
+   "preview": "https://cdn.freesound.org/previews/815/815482_10485202-hq.mp3",
+   "duration": 1.89841
+  },
+  "822565": {
+   "id": 822565,
+   "title": "Picking Up A Small Item",
+   "author": "qubodup",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/qubodup/sounds/822565/",
+   "preview": "https://cdn.freesound.org/previews/822/822565_71257-hq.mp3",
+   "duration": 0.349938
+  },
+  "735168": {
+   "id": 735168,
+   "title": "Item Pickup Chime",
+   "author": "Irolan",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Irolan/sounds/735168/",
+   "preview": "https://cdn.freesound.org/previews/735/735168_737651-hq.mp3",
+   "duration": 1.96208
+  },
+  "419023": {
+   "id": 419023,
+   "title": "acess denied buzz",
+   "author": "Jacco18",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Jacco18/sounds/419023/",
+   "preview": "https://cdn.freesound.org/previews/419/419023_215268-hq.mp3",
+   "duration": 0.309342
+  },
+  "878325": {
+   "id": 878325,
+   "title": "8-Bit Error Buzz",
+   "author": "Qvantor",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Qvantor/sounds/878325/",
+   "preview": "https://cdn.freesound.org/previews/878/878325_19512113-hq.mp3",
+   "duration": 0.342229
+  },
+  "788015": {
+   "id": 788015,
+   "title": "Wooden Gate",
+   "author": "RealSquink",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/RealSquink/sounds/788015/",
+   "preview": "https://cdn.freesound.org/previews/788/788015_12262933-hq.mp3",
+   "duration": 3.07145
+  },
+  "456763": {
+   "id": 456763,
+   "title": "Gate door drawbridge wooden creaky opens closes hinge.wav",
+   "author": "WavJunction.com",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/WavJunction.com/sounds/456763/",
+   "preview": "https://cdn.freesound.org/previews/456/456763_9514571-hq.mp3",
+   "duration": 7.33867
+  },
+  "594400": {
+   "id": 594400,
+   "title": "Rustling leaves.wav",
+   "author": "Elandre01",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Elandre01/sounds/594400/",
+   "preview": "https://cdn.freesound.org/previews/594/594400_13391684-hq.mp3",
+   "duration": 9.0
+  },
+  "489941": {
+   "id": 489941,
+   "title": "LeavesRustlingFast07",
+   "author": "falcospizaetus",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/falcospizaetus/sounds/489941/",
+   "preview": "https://cdn.freesound.org/previews/489/489941_10570192-hq.mp3",
+   "duration": 0.452789
+  },
+  "765965": {
+   "id": 765965,
+   "title": "Leaves Rustling",
+   "author": "SoundDesigner0101",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/SoundDesigner0101/sounds/765965/",
+   "preview": "https://cdn.freesound.org/previews/765/765965_15695818-hq.mp3",
+   "duration": 30.9501
+  },
+  "398661": {
+   "id": 398661,
+   "title": "Chime.wav",
+   "author": "Psykoosiossi",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Psykoosiossi/sounds/398661/",
+   "preview": "https://cdn.freesound.org/previews/398/398661_2798307-hq.mp3",
+   "duration": 1.28719
+  },
+  "370182": {
+   "id": 370182,
+   "title": "4-tone chime UP",
+   "author": "mpaol2023",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/mpaol2023/sounds/370182/",
+   "preview": "https://cdn.freesound.org/previews/370/370182_6430986-hq.mp3",
+   "duration": 5.0
+  },
+  "75337": {
+   "id": 75337,
+   "title": "Chime2.wav",
+   "author": "Neotone",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Neotone/sounds/75337/",
+   "preview": "https://cdn.freesound.org/previews/75/75337_708954-hq.mp3",
+   "duration": 9.95535
+  },
+  "444422": {
+   "id": 444422,
+   "title": "Low Rumbling Sound.wav",
+   "author": "MTJohnson",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/MTJohnson/sounds/444422/",
+   "preview": "https://cdn.freesound.org/previews/444/444422_8522109-hq.mp3",
+   "duration": 8.14933
+  },
+  "351614": {
+   "id": 351614,
+   "title": "Rope Tightening Venice Water Bus Parking.mp3",
+   "author": "stujun",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/stujun/sounds/351614/",
+   "preview": "https://cdn.freesound.org/previews/351/351614_5252281-hq.mp3",
+   "duration": 10.4772
+  },
+  "506665": {
+   "id": 506665,
+   "title": "Wood Creak Single V10",
+   "author": "Rudmer_Rotteveel",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/",
+   "preview": "https://cdn.freesound.org/previews/506/506665_4921277-hq.mp3",
+   "duration": 1.19147
+  },
+  "342200": {
+   "id": 342200,
+   "title": "Videogame Menu BUTTON CLICK",
+   "author": "Christopherderp",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Christopherderp/sounds/342200/",
+   "preview": "https://cdn.freesound.org/previews/342/342200_3908740-hq.mp3",
+   "duration": 0.13932
+  },
+  "629020": {
+   "id": 629020,
+   "title": "Button click",
+   "author": "Kolombooo",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Kolombooo/sounds/629020/",
+   "preview": "https://cdn.freesound.org/previews/629/629020_12471724-hq.mp3",
+   "duration": 0.294694
+  },
+  "623175": {
+   "id": 623175,
+   "title": "Button Click / Selection.wav",
+   "author": "aphom000",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/aphom000/sounds/623175/",
+   "preview": "https://cdn.freesound.org/previews/623/623175_11545182-hq.mp3",
+   "duration": 0.171973
+  },
+  "623990": {
+   "id": 623990,
+   "title": "Button Hover Click",
+   "author": "eqylizer",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/eqylizer/sounds/623990/",
+   "preview": "https://cdn.freesound.org/previews/623/623990_13772754-hq.mp3",
+   "duration": 0.10585
+  },
+  "651664": {
+   "id": 651664,
+   "title": "Cassette Clip",
+   "author": "Beetlemuse",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Beetlemuse/sounds/651664/",
+   "preview": "https://cdn.freesound.org/previews/651/651664_10334845-hq.mp3",
+   "duration": 0.568889
+  },
+  "477685": {
+   "id": 477685,
+   "title": "Sony Vintage Casette Player Knob Snap 1_1",
+   "author": "Joao_Janz",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Joao_Janz/sounds/477685/",
+   "preview": "https://cdn.freesound.org/previews/477/477685_9961300-hq.mp3",
+   "duration": 1.1112
+  },
+  "403049": {
+   "id": 403049,
+   "title": "water_forest_stream_00_l.wav",
+   "author": "teadrinker",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/teadrinker/sounds/403049/",
+   "preview": "https://cdn.freesound.org/previews/403/403049_338690-hq.mp3",
+   "duration": 11.0
+  },
+  "733736": {
+   "id": 733736,
+   "title": "50Hz  electrical mains hum",
+   "author": "chungus43A",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/chungus43A/sounds/733736/",
+   "preview": "https://cdn.freesound.org/previews/733/733736_12024110-hq.mp3",
+   "duration": 5.45454
+  },
+  "422645": {
+   "id": 422645,
+   "title": "SFX Ambiance: Electrical Hum",
+   "author": "trullilulli",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/trullilulli/sounds/422645/",
+   "preview": "https://cdn.freesound.org/previews/422/422645_6227951-hq.mp3",
+   "duration": 10.4411
+  },
+  "746366": {
+   "id": 746366,
+   "title": "Southern Summer Evening Ambience with Crickets 5",
+   "author": "RyanKingArt",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/RyanKingArt/sounds/746366/",
+   "preview": "https://cdn.freesound.org/previews/746/746366_11069322-hq.mp3",
+   "duration": 45.0467
+  },
+  "822935": {
+   "id": 822935,
+   "title": "cricket chirping (slow)",
+   "author": "_sinny_",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/_sinny_/sounds/822935/",
+   "preview": "https://cdn.freesound.org/previews/822/822935_14007850-hq.mp3",
+   "duration": 2.83179
+  },
+  "607071": {
+   "id": 607071,
+   "title": "Water droplets falling in a cave.wav",
+   "author": "radioscoopfi",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/radioscoopfi/sounds/607071/",
+   "preview": "https://cdn.freesound.org/previews/607/607071_12181695-hq.mp3",
+   "duration": 11.1296
+  },
+  "177031": {
+   "id": 177031,
+   "title": "Droplets in a cave",
+   "author": "iampagan",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/iampagan/sounds/177031/",
+   "preview": "https://cdn.freesound.org/previews/177/177031_2484711-hq.mp3",
+   "duration": 53.75
+  },
+  "332819": {
+   "id": 332819,
+   "title": "heartbeat-80bpm-limited.wav",
+   "author": "loudernoises",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/loudernoises/sounds/332819/",
+   "preview": "https://cdn.freesound.org/previews/332/332819_5859881-hq.mp3",
+   "duration": 30.0
+  },
+  "215767": {
+   "id": 215767,
+   "title": "Awesome Emotional Piano",
+   "author": "Endersniper123",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Endersniper123/sounds/215767/",
+   "preview": "https://cdn.freesound.org/previews/215/215767_4013639-hq.mp3",
+   "duration": 64.0402
+  },
+  "596510": {
+   "id": 596510,
+   "title": "Emotional Uplifting Soundtrack - For Her",
+   "author": "MusicByMisterbates",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/MusicByMisterbates/sounds/596510/",
+   "preview": "https://cdn.freesound.org/previews/596/596510_3968818-hq.mp3",
+   "duration": 160.981
+  },
+  "689901": {
+   "id": 689901,
+   "title": "Sad Piano.mp3",
+   "author": "Ncone",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Ncone/sounds/689901/",
+   "preview": "https://cdn.freesound.org/previews/689/689901_14716160-hq.mp3",
+   "duration": 100.846
+  },
+  "668907": {
+   "id": 668907,
+   "title": "Free Cinematic Emotional Piano [92bpm] [D Major]",
+   "author": "deadrobotmusic",
+   "license": "Creative Commons 0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/deadrobotmusic/sounds/668907/",
+   "preview": "https://cdn.freesound.org/previews/668/668907_11532701-hq.mp3",
+   "duration": 54.7826
+  }
+ }
+}

@@ -19,6 +19,7 @@ var _body: StaticBody2D = null
 var _shape: CollisionShape2D = null
 var _visual: Sprite2D = null
 var _open_tween: Tween = null
+var _last_reject_usec := -1_000_000
 
 func _ready() -> void:
 	add_to_group("puzzle")
@@ -53,10 +54,10 @@ func _on_sound(ev: SoundEvent) -> void:
 	if ev.position.distance_to(global_position) > def.listen_radius:
 		return
 	if ev.intensity < def.min_intensity:
-		EventBus.puzzle_rejected.emit(def.id, &"too_quiet")
+		_reject(&"too_quiet")
 		return
 	if not def.accept.has(ev.print_name):
-		EventBus.puzzle_rejected.emit(def.id, &"wrong_print")
+		_reject(&"wrong_print")
 		return
 	_handle_match(ev)
 
@@ -76,7 +77,7 @@ func _handle_match(ev: SoundEvent) -> void:
 			var spread := (Time.get_ticks_usec() - _first_match_usec) / 1_000_000.0
 			if spread > def.window_s:
 				_reset()
-				EventBus.puzzle_rejected.emit(def.id, &"too_slow")
+				_reject(&"too_slow")
 				return
 		_open()
 	else:
@@ -98,9 +99,33 @@ func _reset() -> void:
 	_satisfied.clear()
 	_first_match_usec = 0
 
+## 机关拒绝反馈：UI 总线上的一声闷响，250ms 内只响一次，避免连续 J 刷屏。
+func _reject(reason: StringName) -> void:
+	var now := Time.get_ticks_usec()
+	if now - _last_reject_usec < 250_000:
+		return
+	_last_reject_usec = now
+	AudioDirector.play_ui(&"sfx_error", -8.0)
+	EventBus.puzzle_rejected.emit(def.id, reason)
+
+## 按机关类型挑开启音：藤/根 = 收缩，花 = 绽放，渡口石 = 合鸣，门 = 木闸。
+func _play_open_cue() -> void:
+	var cue := &"sfx_gate_open"
+	var did := String(def.id)
+	if did == "stone_sung":
+		cue = &"sfx_stone_activate"
+	elif did.contains("vine") or did.contains("root") or art_id == &"prop_root_gate":
+		cue = &"sfx_vine_retract"
+	elif art_id == &"prop_echo_flower":
+		cue = &"sfx_flower_bloom"
+	elif did.contains("gate"):
+		cue = &"sfx_gate_open"
+	AudioDirector.play_cue_at(cue, global_position, 420.0, -2.0)
+
 func _open() -> void:
 	_active = false
 	_satisfied.clear()
+	_play_open_cue()
 	EventBus.puzzle_activated.emit(def.id)
 	# 视觉：变亮 + 渐隐
 	if _visual:

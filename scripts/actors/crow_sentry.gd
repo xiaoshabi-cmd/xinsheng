@@ -5,6 +5,7 @@ extends Node2D
 @export var hear_radius := 480.0
 
 var _fled := false
+var _noticed := false
 
 func _ready() -> void:
 	add_to_group("crow")
@@ -15,6 +16,13 @@ func _ready() -> void:
 		add_child(eye)
 	EventBus.sound_emitted.connect(_on_sound)
 
+func _process(_delta: float) -> void:
+	if _fled or _noticed or GameState.player == null:
+		return
+	if global_position.distance_to((GameState.player as Node2D).global_position) < 260.0:
+		_noticed = true
+		AudioDirector.play_cue(&"sfx_crow_screech", -5.0)
+
 func _on_sound(ev: SoundEvent) -> void:
 	if _fled:
 		return
@@ -23,6 +31,8 @@ func _on_sound(ev: SoundEvent) -> void:
 		_flee()
 
 func _flee() -> void:
+	AudioDirector.play_cue(&"sfx_crow_screech", -3.0)
+	AudioDirector.play_cue(&"sfx_crow_flap", -4.0)
 	var t := create_tween()
 	t.tween_property(self, "position", position + Vector2(0, -300), 0.6).set_trans(Tween.TRANS_QUAD)
 	t.parallel().tween_property(self, "modulate:a", 0.0, 0.6)

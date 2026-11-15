@@ -13,3 +13,8 @@ prompt/*.import
 # Python
 __pycache__/
 *.pyc
+
+# 音频源缓存（可用 tools/audio_pipeline.py --fetch 重建，不入库）
+.audio-cache/
+.audio-build/
+.tmp/

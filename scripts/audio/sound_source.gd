@@ -34,7 +34,8 @@ func _update(_delta: float) -> void:
 	var vol := 1.0
 	if GameState.player != null:
 		var d := global_position.distance_to((GameState.player as Node2D).global_position)
-		vol = maxf(0.0, 1.0 - d / def.radius) ** 2
+		var r := def.play_radius if def.play_radius > 0.0 else def.radius
+		vol = maxf(0.0, 1.0 - d / r) ** 2
 	_player.volume_db = linear_to_db(clampf(vol * def.intensity, 0.0001, 2.0))
 
 func _exit_tree() -> void:

@@ -5,6 +5,7 @@ const FONT_PATH := "res://resources/fonts/ui_sc.otf"
 
 var _settings: Control
 var _continue_panel: Control
+var _bgm: AudioStreamPlayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -51,15 +52,29 @@ func _ready() -> void:
 	_continue_panel.visible = false
 	add_child(_continue_panel)
 
-	# 主题曲（循环，Music 总线；进地图时由 SceneRouter 淡出）
-	var bgm := AudioStreamPlayer.new()
-	bgm.stream = load("res://resources/audio/bgm/bgm_title.wav")
-	bgm.bus = "Music"
-	if bgm.stream is AudioStreamWAV:
-		(bgm.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
-	add_child(bgm)
-	bgm.play()
+	# 主题曲（循环，Music 总线；进地图时由 SceneRouter 停掉并淡出）
+	_setup_music()
+	play_music()
 	AudioDirector.fade_music(0.0)
+
+func _setup_music() -> void:
+	if _bgm != null:
+		return
+	_bgm = AudioStreamPlayer.new()
+	_bgm.bus = "Music"
+	if ResourceLoader.exists("res://resources/audio/bgm/bgm_title.wav"):
+		_bgm.stream = load("res://resources/audio/bgm/bgm_title.wav")
+		if _bgm.stream is AudioStreamWAV:
+			(_bgm.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	add_child(_bgm)
+
+func play_music() -> void:
+	if _bgm != null and _bgm.stream != null and not _bgm.playing:
+		_bgm.play()
+
+func stop_music() -> void:
+	if _bgm != null:
+		_bgm.stop()
 
 func _spacer(h: float) -> Control:
 	var c := Control.new()
@@ -71,7 +86,10 @@ func _btn(text: String, cb: Callable) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(260, 48)
 	b.add_theme_font_size_override("font_size", 20)
-	b.pressed.connect(cb)
+	b.pressed.connect(func() -> void:
+		AudioDirector.play_ui(&"ui_click", -6.0)
+		cb.call())
+	b.mouse_entered.connect(func() -> void: AudioDirector.play_ui(&"ui_hover", -10.0))
 	return b
 
 func _on_start() -> void:

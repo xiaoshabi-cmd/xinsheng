@@ -39,7 +39,10 @@ func _btn(text: String, cb: Callable) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(240, 46)
 	b.add_theme_font_size_override("font_size", 18)
-	b.pressed.connect(cb)
+	b.pressed.connect(func() -> void:
+		AudioDirector.play_ui(&"ui_click", -6.0)
+		cb.call())
+	b.mouse_entered.connect(func() -> void: AudioDirector.play_ui(&"ui_hover", -10.0))
 	return b
 
 func _to_menu() -> void:
@@ -48,5 +51,6 @@ func _to_menu() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("pause"):
+		AudioDirector.play_ui(&"ui_back", -8.0)
 		SceneRouter.request_pause(false)
 		get_viewport().set_input_as_handled()

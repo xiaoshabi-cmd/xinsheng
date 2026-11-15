@@ -9,6 +9,7 @@ extends Node2D
 var alert := 0.0
 var _fled := false
 var _body: StaticBody2D
+var _last_roar_usec := -1_000_000
 
 func _ready() -> void:
 	add_to_group("ironbeak")
@@ -36,11 +37,16 @@ func _on_sound(ev: SoundEvent) -> void:
 		_flee()
 	elif ev.print_name == &"CHIRP" and ev.intensity >= 0.90 and d <= hear_radius:
 		alert += 34.0
+		var now := Time.get_ticks_usec()
+		if now - _last_roar_usec > 500_000:
+			_last_roar_usec = now
+			AudioDirector.play_cue(&"sfx_ironbeak_roar", -9.0)
 		EventBus.danger_changed.emit(minf(alert / 100.0, 1.0))
 		if alert >= 100.0:
 			_dive()
 
 func _dive() -> void:
+	AudioDirector.play_cue(&"sfx_ironbeak_roar", -3.0)
 	alert = 0.0
 	EventBus.danger_changed.emit(0.0)
 	if GameState.player != null:
@@ -48,6 +54,7 @@ func _dive() -> void:
 
 func _flee() -> void:
 	_fled = true
+	AudioDirector.play_cue(&"sfx_ironbeak_flee", -3.0)
 	EventBus.danger_changed.emit(0.0)
 	if is_instance_valid(_body):
 		_body.queue_free()
