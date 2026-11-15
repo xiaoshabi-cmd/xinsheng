@@ -9,3 +9,7 @@ export/
 prompt/*.png
 prompt/*.bmp
 prompt/*.import
+
+# Python
+__pycache__/
+*.pyc
