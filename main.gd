@@ -15,7 +15,7 @@ func _ready() -> void:
 
 	fade_rect = ColorRect.new()
 	fade_rect.color = Color(0, 0, 0, 1)
-	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fade_rect.z_index = 100
 	ui_root.add_child(fade_rect)

@@ -12,7 +12,7 @@ func _ready() -> void:
 	layer = 30
 	_font = load("res://resources/fonts/ui_sc.otf")
 	_ctl = Control.new()
-	_ctl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ctl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ctl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ctl.draw.connect(_draw)
 	add_child(_ctl)
