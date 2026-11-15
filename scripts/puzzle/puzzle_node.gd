@@ -15,6 +15,7 @@ var _active := true
 var _satisfied: Array[StringName] = []
 var _first_match_usec := 0
 var _body: StaticBody2D = null
+var _shape: CollisionShape2D = null
 var _visual: Sprite2D = null
 var _open_tween: Tween = null
 
@@ -27,12 +28,12 @@ func _ready() -> void:
 	add_child(_visual)
 	if barrier:
 		_body = StaticBody2D.new()
-		var cs := CollisionShape2D.new()
+		_shape = CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
 		shape.size = barrier_size
-		cs.shape = shape
-		cs.position = barrier_offset
-		_body.add_child(cs)
+		_shape.shape = shape
+		_shape.position = barrier_offset
+		_body.add_child(_shape)
 		add_child(_body)
 	EventBus.sound_emitted.connect(_on_sound)
 
@@ -106,9 +107,8 @@ func _open() -> void:
 	if _open_tween:
 		_open_tween.kill()
 	_open_tween = create_tween()
-	if barrier and _body:
-		_body.set_deferred("disabled", true)
-		_body.visible = false
+	if barrier and _shape:
+		_shape.set_deferred("disabled", true)
 		_open_tween.tween_property(_visual, "modulate:a", 0.0, 0.4)
 	if def.hold_s > 0.0:
 		_open_tween.tween_interval(def.hold_s)
@@ -118,6 +118,5 @@ func _close() -> void:
 	_active = true
 	if _visual:
 		_visual.modulate = Color(1, 1, 1, 0.9)
-	if barrier and _body:
-		_body.set_deferred("disabled", false)
-		_body.visible = true
+	if barrier and _shape:
+		_shape.set_deferred("disabled", false)
