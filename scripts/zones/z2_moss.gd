@@ -8,7 +8,7 @@ var root_gate: PuzzleNode
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(160, 600)
-	add_label(Vector2(530, 70), "Z2 苔藓谷", 26)
+	show_zone_title("Z2 苔藓谷")
 
 	# 三朵回声花（单声纹，绽放 8s 自动闭合）
 	flower_yellow = add_puzzle(Vector2(240, 340), _flower_def(&"CHIRP", 0.30), Color("#F2C14E"), false, Vector2(96, 128), "", &"prop_echo_flower")

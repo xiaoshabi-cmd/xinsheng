@@ -114,6 +114,29 @@ func add_puzzle(pos: Vector2, def: PuzzleNodeDef, color: Color, barrier := false
 	add_child(pz)
 	return pz
 
+## 关卡标题：进入时浮现，停留片刻后淡出（不留在画面上）
+func show_zone_title(text: String) -> void:
+	if text == "":
+		return
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", 34)
+	l.add_theme_color_override("font_color", Color("#E8F1EC"))
+	var f: Font = load("res://resources/fonts/ui_sc.otf")
+	if f:
+		l.add_theme_font_override("font", f)
+	l.position = Vector2(0, 74)
+	l.size = Vector2(1280, 48)
+	l.modulate.a = 0.0
+	l.z_index = 50
+	add_child(l)
+	var t := create_tween()
+	t.tween_property(l, "modulate:a", 1.0, 0.6)
+	t.tween_interval(1.8)
+	t.tween_property(l, "modulate:a", 0.0, 0.9)
+	t.tween_callback(l.queue_free)
+
 func add_label(pos: Vector2, text: String, size := 18, color := Color("#E8F1EC")) -> Label:
 	var l := Label.new()
 	l.text = text

@@ -3,8 +3,11 @@ extends Zone
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(160, 600)
-	add_label(Vector2(530, 70), "Z1 断羽坡", 26)
+	show_zone_title("Z1 断羽坡")
 	add_label(Vector2(120, 120), "WASD 移动 · J 鸣叫 · K 啄击", 15, Color("#9FB3AC"))
+
+	# 森林底噪：虫鸣在整张图都能听到（play_radius 1000），但不影响录音 Q
+	add_source(Vector2(640, 360), AudioDirector.def_amb_insects)
 
 	# 三个树桩（两个实心诱饵 + 一个空心）
 	add_prop(Vector2(420, 420), AudioDirector.def_peck_click, "实心树桩", Color("#6E6255"), Vector2(48, 48), false, &"prop_stump_solid")

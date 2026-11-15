@@ -50,6 +50,24 @@ func _run() -> void:
 			var lf := lbl.get_theme_font("font")
 			if lf == null or not lf.has_char("断".unicode_at(0)):				fails.append("label_font")
 
+	# 关卡标题：进入时浮现，随后自动淡出移除
+	var title: Label = null
+	for n in SceneRouter.current_zone.find_children("*", "Label", true, false):
+		var l := n as Label
+		if l.text.begins_with("Z1"):
+			title = l
+			break
+	if title == null:
+		fails.append("no_zone_title")
+	else:
+		await get_tree().create_timer(0.9).timeout
+		print("[TITLE] alpha_after_in=%.2f" % title.modulate.a)
+		if title.modulate.a < 0.6:
+			fails.append("title_not_shown")
+		await get_tree().create_timer(3.4).timeout
+		if is_instance_valid(title) and title.is_inside_tree():
+			fails.append("title_not_faded_out")
+
 	if fails.is_empty():
 		print("BOOT OK")
 	else:

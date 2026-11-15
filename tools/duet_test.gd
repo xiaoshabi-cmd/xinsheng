@@ -1,6 +1,8 @@
 extends Node
 func _ready() -> void:
 	var fails := []
+	if not is_equal_approx(DuetJudge.BPM, 252.0):
+		fails.append("bpm=%s" % str(DuetJudge.BPM))
 	var j := DuetJudge.new()
 	add_child(j)
 	var b := DuetJudge.BEAT

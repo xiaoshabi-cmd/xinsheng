@@ -7,7 +7,7 @@ var _started := false
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(160, 520)
-	add_label(Vector2(520, 70), "Z6 对岸鹊林", 26)
+	show_zone_title("Z6 对岸鹊林")
 	add_label(Vector2(160, 120), "靠近铃，开始对唱", 15, Color("#9FB3AC"))
 
 	# 铃（喜鹊）

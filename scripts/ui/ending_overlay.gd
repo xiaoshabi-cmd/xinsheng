@@ -16,7 +16,7 @@ var _bgm: AudioStreamPlayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_theme_font_override("font", load(FONT_PATH))
+	theme = UITheme.get_theme()  # 必须用 Theme 资源，才会传给子节点
 
 	var bg := ColorRect.new()
 	bg.color = Color("#0E1412")

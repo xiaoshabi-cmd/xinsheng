@@ -2,11 +2,11 @@ class_name DuetJudge
 extends Node
 ## 终章对唱（S7）：三轮（3/6/11 音），判定起音间隔 + 尾音时长；按 1/2/3 播放即坏结局·惊飞。
 
-const BPM := 84.0
-const BEAT := 60.0 / BPM          # ≈0.714s
+const BPM := 252.0   # 84 × 3：更快的对唱节奏
+const BEAT := 60.0 / BPM          # ≈0.238s
 const DURATIONS: Array = [1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3]
-const TOL_K := 0.35
-const TOL_B := 0.08
+const TOL_K := 0.30
+const TOL_B := 0.06
 
 const ROUNDS := [
 	{"notes": 3, "required": 3, "audio": "res://resources/audio/amb/magpie_r1.wav"},
@@ -27,6 +27,7 @@ var _cheated := false
 var _phase := ""
 var _onsets: Array = []      # 绝对秒
 var _durations: Array = []
+var _marks: Array = []       # 每音判定：1=准, -1=偏, 用于界面反馈
 var _holding := false
 var _response_start := 0.0
 var _last_onset := 0.0
@@ -80,7 +81,7 @@ func _do_attempt() -> void:
 	_song_player.stream = stream
 	_song_player.play()
 	await _song_player.finished
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.25).timeout
 	if _cheated:
 		_finish()
 		return
@@ -89,6 +90,7 @@ func _do_attempt() -> void:
 	_phase = "respond"
 	_onsets.clear()
 	_durations.clear()
+	_marks.clear()
 	_holding = false
 	_response_start = Time.get_ticks_usec() / 1_000_000.0
 	var n: int = ROUNDS[_round]["notes"]
@@ -115,8 +117,8 @@ func _response_done(n: int) -> bool:
 func _response_timeout(n: int) -> bool:
 	var now := Time.get_ticks_usec() / 1_000_000.0
 	if _onsets.is_empty():
-		return (now - _response_start) > 12.0
-	return (now - _last_onset) > 3.0
+		return (now - _response_start) > 4.0
+	return (now - _last_onset) > 1.2
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _phase != "respond":
@@ -133,10 +135,22 @@ func _on_voice_press() -> void:
 		return
 	_holding = true
 	var now := Time.get_ticks_usec() / 1_000_000.0
+	# 第 2 个音起：用相邻起音间隔判定「上一个音」的时值
+	if not _onsets.is_empty() and _marks.size() < _onsets.size():
+		_judge_span(_onsets.size() - 1, now - _onsets[-1])
 	_onsets.append(now)
 	_last_onset = now
 	_sustain.stream = AudioDirector.def_chirp_long.stream
 	_sustain.play()
+	AudioDirector.play_ui(&"ui_click", -18.0)
+
+func _judge_span(idx: int, actual: float) -> void:
+	if idx < 0 or idx >= DURATIONS.size():
+		return
+	var target: float = float(DURATIONS[idx]) * BEAT
+	var ok := absf(actual - target) <= TOL_K * target + TOL_B
+	_marks.append(1 if ok else -1)
+	EventBus.duet_note_judged.emit(ok, actual - target)
 
 func _on_voice_release() -> void:
 	if not _holding:
@@ -144,7 +158,12 @@ func _on_voice_release() -> void:
 	_holding = false
 	_sustain.stop()
 	var now := Time.get_ticks_usec() / 1_000_000.0
-	_durations.append(now - _onsets[-1])
+	var hold: float = now - float(_onsets[-1])
+	_durations.append(hold)
+	# 只在「本轮最后一个音」上判尾音时长（避免每敲一下就多判一项）
+	var n: int = ROUNDS[_round]["notes"]
+	if _onsets.size() >= n and _marks.size() == n - 1:
+		_judge_span(n - 1, hold)
 
 func _on_cheat() -> void:
 	if _cheated:

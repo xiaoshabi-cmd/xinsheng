@@ -3,7 +3,7 @@ extends Zone
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(140, 600)
-	add_label(Vector2(520, 70), "Z4 枯木岭", 26)
+	show_zone_title("Z4 枯木岭")
 	add_label(Vector2(120, 120), "录下喜鹊之歌，播放给铁喙", 15, Color("#9FB3AC"))
 
 	# 喜鹊残响（可录 MAGPIE）

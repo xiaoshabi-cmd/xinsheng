@@ -19,24 +19,44 @@ func _ready() -> void:
 		_player = AudioStreamPlayer.new()
 		_player.stream = def.stream
 		_player.bus = "World"
-		if _player.stream is AudioStreamWAV and def.loop:
-			(_player.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		_apply_loop(def.stream, def.loop)
 		add_child(_player)
-		_player.play()
+		# 延迟一帧再播：避免在 _ready 里 play 时节点尚未进入可播放状态
+		_player.play.call_deferred()
+		if def.loop:
+			# 万一声道不支持循环，播完自动续上，而不是永久静音
+			_player.finished.connect(_restart_loop)
 	_update(0.0)
+
+func _apply_loop(stream: AudioStream, on: bool) -> void:
+	if stream is AudioStreamWAV:
+		(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if on else AudioStreamWAV.LOOP_DISABLED
+	elif stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = on
+	elif stream is AudioStreamMP3:
+		(stream as AudioStreamMP3).loop = on
+
+func _restart_loop() -> void:
+	if def != null and def.loop and _player != null:
+		_player.play()
 
 func _process(_delta: float) -> void:
 	_update(_delta)
+	if _player != null and def != null and def.loop and not _player.playing:
+		# 兜底：被外部停掉时重新开始（每帧调用 play 对已播放的玩家是空操作）
+		_player.play()
 
 func _update(_delta: float) -> void:
-	if _player == null or not _player.playing or def == null:
+	if _player == null or def == null:
 		return
 	var vol := 1.0
 	if GameState.player != null:
 		var d := global_position.distance_to((GameState.player as Node2D).global_position)
 		var r := def.play_radius if def.play_radius > 0.0 else def.radius
-		vol = maxf(0.0, 1.0 - d / r) ** 2
-	_player.volume_db = linear_to_db(clampf(vol * def.intensity, 0.0001, 2.0))
+		# 线性衰减：比平方衰减更远也能听清，避免房间里段"整段静音"
+		vol = clampf(1.0 - d / maxf(r, 1.0), 0.0, 1.0)
+	vol *= clampf(def.intensity, 0.0, 1.0)
+	_player.volume_db = linear_to_db(clampf(vol, 0.0015, 1.0))
 
 func _exit_tree() -> void:
 	SoundField.unregister_source(self)

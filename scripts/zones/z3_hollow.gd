@@ -3,7 +3,7 @@ extends Zone
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(240, 600)
-	add_label(Vector2(530, 70), "Z3 空树洞", 26)
+	show_zone_title("Z3 空树洞")
 
 	# 电喇叭（拾取）
 	var meg := MegaphoneItem.new()

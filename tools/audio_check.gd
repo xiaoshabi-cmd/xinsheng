@@ -32,9 +32,9 @@ const EXPECTED := {
 	"res://resources/audio/amb/amb_insects.wav": 8.00,
 	"res://resources/audio/amb/amb_cave.wav": 6.00,
 	"res://resources/audio/amb/magpie_3notes.wav": 4.00,
-	"res://resources/audio/amb/magpie_r1.wav": 4.30,
-	"res://resources/audio/amb/magpie_r2.wav": 7.70,
-	"res://resources/audio/amb/magpie_loop11.wav": 11.43,
+	"res://resources/audio/amb/magpie_r1.wav": 1.30,   # 252 BPM (84×3)
+	"res://resources/audio/amb/magpie_r2.wav": 2.23,
+	"res://resources/audio/amb/magpie_loop11.wav": 3.86,
 	"res://resources/audio/bgm/bgm_title.wav": 60.00,
 	"res://resources/audio/bgm/bgm_ending_good.wav": 45.00,
 	"res://resources/audio/bgm/bgm_ending_bad.wav": 40.00,

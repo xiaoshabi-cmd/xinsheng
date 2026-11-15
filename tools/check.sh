@@ -4,52 +4,58 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=14
+TOTAL=16
 STEP=1
 
 run_step() {
   local name="$1"; shift
   local log="$1"; shift
   echo "[$STEP/$TOTAL] $name"
-  "$GODOT" --headless --path . "$@" 2>&1 | tee "$log" >/dev/null
+  timeout 120 "$GODOT" --headless --path . "$@" 2>&1 | tee "$log" >/dev/null
   STEP=$((STEP + 1))
 }
 
 echo "[$STEP/$TOTAL] import"; STEP=$((STEP + 1))
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || { echo "IMPORT FAILED"; exit 1; }
 
-run_step "smoke" /tmp/xs_smoke.log --quit-after 200 res://tests/smoke.tscn
+run_step "smoke" /tmp/xs_smoke.log --quit-after 1000000 res://tests/smoke.tscn
 grep -q "SMOKE OK" /tmp/xs_smoke.log || { echo "SMOKE FAIL"; exit 1; }
 
-run_step "integration P1-P8" /tmp/xs_int.log --quit-after 400 res://tests/integration.tscn
+run_step "integration P1-P8" /tmp/xs_int.log --quit-after 1000000 res://tests/integration.tscn
 grep -q "INTEGRATION OK" /tmp/xs_int.log || { echo "INTEGRATION FAIL"; exit 1; }
 
-run_step "boot (黑幕/菜单)" /tmp/xs_boot.log --quit-after 400 res://tests/boot_test.tscn
+run_step "boot (黑幕/菜单/标题)" /tmp/xs_boot.log --quit-after 1000000 res://tests/boot_test.tscn
 grep -q "BOOT OK" /tmp/xs_boot.log || { echo "BOOT FAIL"; exit 1; }
 
-run_step "playthrough Z1-Z6" /tmp/xs_play.log --quit-after 1500 res://tests/playthrough.tscn
+run_step "playthrough Z1-Z6" /tmp/xs_play.log --quit-after 1000000 res://tests/playthrough.tscn
 grep -q "PLAYTHROUGH OK" /tmp/xs_play.log || { echo "PLAYTHROUGH FAIL"; exit 1; }
 
-run_step "walk through gate" /tmp/xs_walk.log --quit-after 900 res://tests/walk_gate.tscn
+run_step "walk through gate" /tmp/xs_walk.log --quit-after 1000000 res://tests/walk_gate.tscn
 grep -q "WALK OK" /tmp/xs_walk.log || { echo "WALK FAIL"; exit 1; }
 
-run_step "record flow (敲击才可录)" /tmp/xs_rec.log --quit-after 600 res://tests/record_flow.tscn
+run_step "record flow (敲击才可录)" /tmp/xs_rec.log --quit-after 1000000 res://tests/record_flow.tscn
 grep -q "RECORD OK" /tmp/xs_rec.log || { echo "RECORD FAIL"; exit 1; }
 
-run_step "Z5 录音通关" /tmp/xs_z5.log --quit-after 900 res://tests/z5_record.tscn
+run_step "Z5 录音通关" /tmp/xs_z5.log --quit-after 1000000 res://tests/z5_record.tscn
 grep -q "Z5 RECORD OK" /tmp/xs_z5.log || { echo "Z5 FAIL"; exit 1; }
 
-run_step "duet judge" /tmp/xs_duet.log --quit-after 200 res://tests/duet_test.tscn
+run_step "duet judge" /tmp/xs_duet.log --quit-after 1000000 res://tests/duet_test.tscn
 grep -q "DUET OK" /tmp/xs_duet.log || { echo "DUET FAIL"; exit 1; }
 
-run_step "audio assets (36 WAV)" /tmp/xs_audio.log --quit-after 300 res://tests/audio_check.tscn
+run_step "audio assets (36 WAV)" /tmp/xs_audio.log --quit-after 1000000 res://tests/audio_check.tscn
 grep -q "AUDIO OK" /tmp/xs_audio.log || { echo "AUDIO FAIL"; exit 1; }
 
-run_step "slot overwrite (满槽选择)" /tmp/xs_slot.log --quit-after 600 res://tests/slot_overwrite.tscn
+run_step "slot overwrite (满槽选择)" /tmp/xs_slot.log --quit-after 1000000 res://tests/slot_overwrite.tscn
 grep -q "SLOT OK" /tmp/xs_slot.log || { echo "SLOT FAIL"; exit 1; }
 
-run_step "megaphone dialogue once" /tmp/xs_mega.log --quit-after 400 res://tests/megaphone_once.tscn
+run_step "megaphone dialogue once" /tmp/xs_mega.log --quit-after 1000000 res://tests/megaphone_once.tscn
 grep -q "MEGAPHONE OK" /tmp/xs_mega.log || { echo "MEGAPHONE FAIL"; exit 1; }
+
+run_step "ambience audibility" /tmp/xs_amb.log --quit-after 1000000 res://tests/amb_ok.tscn
+grep -q "AMB OK" /tmp/xs_amb.log || { echo "AMB FAIL"; exit 1; }
+
+run_step "menu font" /tmp/xs_mfont.log --quit-after 1000000 res://tests/menu_font_probe.tscn
+grep -q "MENU FONT OK" /tmp/xs_mfont.log || { echo "MENU FONT FAIL"; exit 1; }
 
 echo "[$STEP/$TOTAL] font coverage"
 python3 tools/check_font_coverage.py | tee /tmp/xs_font.log

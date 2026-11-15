@@ -23,6 +23,7 @@
 | 10 | [美术资源需求清单](docs/pugc-preproduction/xinsheng/10-美术资源需求清单.md) | 56 项素材的 id/尺寸/优先级，占位图已生成 |
 | 11 | [音效资源需求清单](docs/pugc-preproduction/xinsheng/11-音效资源需求清单.md) | 36 项音频全部接入、触发点与验收 |
 | 12 | [音频来源与许可](docs/pugc-preproduction/xinsheng/12-音频来源与许可.md) | 59 条 CC0 候选（实用 38 条）→ 36 个目标 WAV 的映射 |
+| 13 | [动画提示词](docs/pugc-preproduction/xinsheng/13-动画提示词.md) | 过场/结局分镜 + 游戏内序列帧的 AI 生成 prompt |
 | — | [系统策划案](docs/pugc-preproduction/xinsheng/systems/) | S0–S10 逐系统规则、边界、验收 |
 
 ## 关键设计决策（5 条，改它们要一起改文档）

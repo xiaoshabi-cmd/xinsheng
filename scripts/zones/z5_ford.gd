@@ -8,7 +8,7 @@ var _was_bridge_open := false
 
 func _setup() -> void:
 	get_node("Spawns/spawn").position = Vector2(160, 600)
-	add_label(Vector2(520, 70), "Z5 声纹渡口", 26)
+	show_zone_title("Z5 声纹渡口")
 	add_label(Vector2(120, 120), "录三种声音，回渡口石依次播放", 15, Color("#9FB3AC"))
 
 	# 空心木：必须敲响才能录（P7 的木声来源）

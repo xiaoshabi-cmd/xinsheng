@@ -72,13 +72,13 @@ func _build_defs() -> void:
 	def_peck_click = _def(&"peck_click", &"CLICK", 0.70, 220.0, "res://resources/audio/sfx/sfx_click_peck.wav", "实心木", true)
 	def_peck_water = _def(&"peck_water", &"WATER", 0.70, 220.0, "res://resources/audio/sfx/sfx_water_peck.wav", "水", true)
 	def_peck_metal = _def(&"peck_metal", &"METAL", 0.70, 220.0, "res://resources/audio/sfx/sfx_metal_peck.wav", "铁皮", true)
-	# 环境循环：radius 260 继续用于录音 Q；play_radius 放大到 900–1200，
+	# 环境循环：radius 260 继续用于录音 Q；play_radius 放大到 1000–1700，
 	# 让玩家在房间另一头也能听到虫鸣/水声/铁皮嗡鸣（距离衰减仍在）。
-	def_amb_water = _def(&"amb_water", &"WATER", 0.50, 260.0, "res://resources/audio/amb/amb_stream.wav", "溪流", true, 0.90, true, 1400.0)
-	def_amb_metal = _def(&"amb_metal", &"METAL", 0.50, 260.0, "res://resources/audio/amb/amb_metal_hum.wav", "废铁皮", true, 0.85, true, 1400.0)
-	def_amb_insects = _def(&"amb_insects", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_insects.wav", "虫鸣", true, 0.90, true, 1000.0)
-	def_amb_cave = _def(&"amb_cave", &"INSECT", 0.50, 260.0, "res://resources/audio/amb/amb_cave.wav", "滴水", true, 0.90, true, 1600.0)
-	def_magpie = _def(&"magpie", &"MAGPIE", 0.50, 260.0, "res://resources/audio/amb/magpie_3notes.wav", "喜鹊之歌", true, 0.90, true, 1300.0)
+	def_amb_water = _def(&"amb_water", &"WATER", 0.85, 260.0, "res://resources/audio/amb/amb_stream.wav", "溪流", true, 0.90, true, 1700.0)
+	def_amb_metal = _def(&"amb_metal", &"METAL", 0.85, 260.0, "res://resources/audio/amb/amb_metal_hum.wav", "废铁皮", true, 0.85, true, 1400.0)
+	def_amb_insects = _def(&"amb_insects", &"INSECT", 0.85, 260.0, "res://resources/audio/amb/amb_insects.wav", "虫鸣", true, 0.90, true, 1000.0)
+	def_amb_cave = _def(&"amb_cave", &"INSECT", 0.85, 260.0, "res://resources/audio/amb/amb_cave.wav", "滴水", true, 0.90, true, 1600.0)
+	def_magpie = _def(&"magpie", &"MAGPIE", 0.85, 260.0, "res://resources/audio/amb/magpie_3notes.wav", "喜鹊之歌", true, 0.90, true, 1300.0)
 	_load_cues()
 
 func _load_cues() -> void:
