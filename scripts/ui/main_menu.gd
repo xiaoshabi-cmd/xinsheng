@@ -57,8 +57,8 @@ func _ready() -> void:
 	bgm.bus = "Music"
 	if bgm.stream is AudioStreamWAV:
 		(bgm.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
-	bgm.play()
 	add_child(bgm)
+	bgm.play()
 	AudioDirector.fade_music(0.0)
 
 func _spacer(h: float) -> Control:
