@@ -375,6 +375,58 @@ SPRITES = [
     },
 ]
 
+# ------------------------------------------------------------------ 环境/机关循环
+LOOPS = [
+    {
+        "id": "ui_menu_bg_loop", "kind": "video", "size": "1280x720", "seconds": 8, "loop": True,
+        "subject_en": "near-black river surface at night, faint cyan ripple lines, slow mist, no character",
+        "subject_zh": "夜晚近黑的河面，淡淡青色涟漪线，缓慢薄雾，无角色",
+        "action_en": "seamless 8-second loop: ripples drift slowly, mist crawls, one faint reflection pulses; locked camera; no text, no logo",
+        "action_zh": "8 秒无缝循环：涟漪缓慢漂移，薄雾爬行，一道淡淡倒影脉冲；固定机位；无文字、无 logo",
+        "note": "主菜单背景；极慢，不能抢标题",
+    },
+    {
+        "id": "env_river_loop", "kind": "video", "size": "200x800", "seconds": 4, "loop": True,
+        "subject_en": "vertical river band, dark cyan water, slow surface highlights drifting downward, no character",
+        "subject_zh": "竖向河水带，深青色水面，缓慢向下漂移的高光，无角色",
+        "action_en": "seamless 4-second loop: highlights drift down, small ripples cross the band, no splash, no text",
+        "action_zh": "4 秒无缝循环：高光向下漂移，小涟漪横穿水带，无溅水、无文字",
+        "note": "Z5 右侧河面；可平铺",
+    },
+    {
+        "id": "env_rain_loop", "kind": "video", "size": "1280x720", "seconds": 4, "loop": True,
+        "subject_en": "transparent overlay of thin diagonal rain streaks, occasional tiny droplet splash, no character",
+        "subject_zh": "透明叠加层，细斜雨丝，偶尔有小水滴溅开，无角色",
+        "action_en": "seamless 4-second loop: rain falls steadily, one droplet splashes on a leaf, no thunder, no text",
+        "action_zh": "4 秒无缝循环：雨稳定落下，一滴水打在叶上溅开，无雷、无文字",
+        "note": "Z1/过场雨层；透明背景",
+    },
+    {
+        "id": "prop_ferry_stone_glow", "kind": "sprite", "frames": 3, "size": "80x80", "fps": 6, "loop": False,
+        "subject_en": "a square ferry stone with three carved marks, slate gray, simple geometric",
+        "subject_zh": "方形渡口石，三道刻痕，石板灰，几何造型",
+        "action_en": "three-frame activation: marks light one by one in cyan and mint, soft glow spreads, stone stays still; transparent background, no text",
+        "action_zh": "三帧激活：三道刻痕依次亮起青与机关绿，柔光扩散，石头不动；透明背景、无文字",
+        "note": "P7 渡口石；也可代码叠加发光",
+    },
+    {
+        "id": "prop_vine_retract", "kind": "sprite", "frames": 3, "size": "60x640", "fps": 10, "loop": False,
+        "subject_en": "a thick vertical vine gate, bark brown and moss green, three hanging strands",
+        "subject_zh": "厚重的竖向藤蔓门，湿木棕与苔绿，三股垂下的藤条",
+        "action_en": "three-frame retract: strands pull upward in sequence, leaves tremble, small dust falls; transparent background, no text",
+        "action_zh": "三帧收缩：藤条依次向上收，叶子颤动，落下少量尘土；透明背景、无文字",
+        "note": "Z1 藤蔓门；代码也有 tween",
+    },
+    {
+        "id": "prop_bridge_grow", "kind": "sprite", "frames": 3, "size": "700x48", "fps": 10, "loop": False,
+        "subject_en": "a horizontal vine bridge made of planks and fibers, bark brown, left-to-right growth",
+        "subject_zh": "木板与纤维组成的横向藤桥，湿木棕，从左向右生长",
+        "action_en": "three-frame growth: planks extend left to right, fibers tighten, leaves shake; transparent background, no text",
+        "action_zh": "三帧生长：木板从左向右延伸，纤维绷紧，叶子抖动；透明背景、无文字",
+        "note": "Z5 藤桥；代码用 scale.x，可用可不用",
+    },
+]
+
 # ------------------------------------------------------------------ 过场分镜
 def shot(id, title, dur, scene, chars, first_en, first_zh, action_en, action_zh,
          camera="locked", dialogue="", note="", skip=False, gen_s=None):
@@ -418,7 +470,7 @@ CUTSCENES = [
         "shots": [
             shot("CUT_03_01", "藤桥生长", 6.0, "z5", ["jiu"], "vine bridge growing from the near bank over the dark river, Jiu at the edge", "藤桥从近岸向深色河面生长，啾站在岸边", "planks sprout and extend, fibers tighten, cyan reflections break; Jiu steps forward", "木板抽出延伸，纤维绷紧，青色倒影破碎；啾向前迈步", "track_bridge", note="配合 sfx_bridge_grow"),
             shot("CUT_03_02", "桥中段", 5.0, "z5", ["jiu"], "Jiu mid-bridge, river below, far bank ahead", "啾在桥中段，下方是河，前方是对岸", "Jiu runs three hops and stops; the bridge sways slightly; ambient sound fades; Jiu looks across", "啾小跑三步停住；桥轻晃；环境声淡出；啾望向对岸", "locked"),
-            shot("CUT_03_03", "铃唱 11 音", 11.43, "z6", ["ling", "hatchling"], "far bank canopy, Ling silhouetted on a branch, beak open, three hatchlings peeking out", "对岸树冠，铃在枝上成剪影，喙张开，三只幼鸟探头", "Ling sings the full 11-note phrase; throat pulses; long tail lifts; cyan and pink note petals drift; hatchlings peek; one continuous shot", "铃唱完整 11 音；喉部脉冲；长尾抬起；青粉音波花瓣飘动；幼鸟探头；一镜到底", "slow_push", note="声音用 magpie_loop11；若工具上限 5s，生成 5s 歌唱循环并重复到 11.43s", gen_s=10.0),
+            shot("CUT_03_03", "铃唱 11 音", 3.86, "z6", ["ling", "hatchling"], "far bank canopy, Ling silhouetted on a branch, beak open, three hatchlings peeking out", "对岸树冠，铃在枝上成剪影，喙张开，三只幼鸟探头", "Ling sings the full 11-note phrase at a fast, light tempo; throat pulses quickly; long tail lifts; cyan and pink note petals drift; hatchlings peek; no slow motion", "铃以快速、轻巧的节奏唱完整 11 音；喉部快速脉冲；长尾抬起；青粉音波花瓣飘动；幼鸟探头；不要慢动作", "slow_push", note="声音用 magpie_loop11；252 BPM，一循环约 3.81s；生成 5s 剪到 3.86s；不要慢动作", gen_s=5.0),
             shot("CUT_03_04", "11 格节拍条", 0.0, "z5", [], "UI bar with 11 beat blocks", "11 格节拍条 UI", "do not generate; add in engine", "不生成；引擎内叠加", "locked", note="代码 UI，不要用 AI 生成", skip=True),
             shot("CUT_03_05", "幼鸟跑调", 5.0, "z6", ["ling", "hatchling"], "three fluffy hatchlings beside Ling, beaks open, one off balance", "三只毛茸幼鸟在铃旁边，张嘴，一只站不稳", "hatchlings bob and sing half a beat late; one loses balance and Ling nudges it; soft, no slapstick", "幼鸟慢半拍起伏唱歌；一只站不稳，铃轻推它一下；温柔，不要闹剧", "locked"),
             shot("CUT_03_06", "啾试着接", 5.0, "z5", ["jiu"], "Jiu on the bridge, beak open, one small note", "啾在桥上，喙张开，发出一个小音", "Jiu chirps one note half a beat late; a small cyan ring drifts; Jiu looks down at its feet; the bridge sways", "啾慢半拍叫出一个音；一圈小青音波飘走；啾低头看脚；桥轻晃", "locked", "啾：……我想接上。"),
@@ -430,7 +482,7 @@ CUTSCENES = [
         "shots": [
             shot("CUT_04A_01", "铃落下", 5.0, "z6", ["jiu", "ling"], "dawn canopy, Ling landing on the branch opposite Jiu, wings settling", "晨光树冠，铃落在啾对面的枝上，翅膀收拢", "Ling folds her wings, tail sways, both birds still; pink petals drift; no camera move", "铃收翅，尾羽摆动，两只鸟静止；粉色花瓣飘落；镜头不动", "locked"),
             shot("CUT_04A_02", "啾点头", 4.0, "z6", ["jiu", "ling"], "Jiu facing Ling, left wing low, head down", "啾面对铃，左翅低垂，头低着", "Jiu nods once; the left wing trembles; chest rises with a heartbeat; Ling watches", "啾点一次头；左翅轻颤；胸口随心跳起伏；铃看着", "macro", "啾：我……学了很久。"),
-            shot("CUT_04A_03", "铃侧头", 3.0, "z6", ["ling"], "Ling tilts her head, beak slightly open", "铃歪头，喙微张", "Ling chirps a soft short note; tail flicks; eyes soften; Jiu looks up", "铃轻声短鸣；尾羽一弹；眼神变柔；啾抬头", "locked", "铃：那就唱吧。"),
+            shot("CUT_04A_03", "铃侧头", 3.0, "z6", ["ling", "jiu"], "Ling tilts her head, beak slightly open", "铃歪头，喙微张", "Ling chirps a soft short note; tail flicks; eyes soften; Jiu looks up", "铃轻声短鸣；尾羽一弹；眼神变柔；啾抬头", "locked", "铃：那就唱吧。"),
             shot("CUT_04A_04", "三轮对唱", 0.0, "z6", [], "duet gameplay", "对唱玩法", "do not generate; player input", "不生成；玩家操作", "locked", note="玩法段，不用动画", skip=True),
             shot("CUT_04A_05", "最后一音", 5.0, "z6", ["jiu", "ling"], "both birds, fading sound petals, forest still", "两只鸟，音波花瓣正在消散，森林静止", "the last petal dissolves; 2 seconds of complete stillness; Ling leans closer; Jiu holds", "最后一片音波消散；完全静止 2 秒；铃靠近；啾保持", "slow_push", "铃：我等这一句，等了一整个雨季。", note="静默 2s"),
             shot("CUT_04A_06", "碰翅·痊愈", 5.0, "z6", ["jiu", "ling"], "Ling's beak gently touches Jiu's left wing; Jiu surprised", "铃的喙轻轻碰到啾的左翅；啾惊讶", "mint-green glow spreads along the wing feathers; tiny embers rise; the wing straightens; no blood, no gore", "机关绿微光沿翅羽扩散；细小光点上升；翅膀伸直；无血、无伤口", "macro", "铃：你的声音，就是你的翅膀。"),
@@ -445,7 +497,7 @@ CUTSCENES = [
         "shots": [
             shot("CUT_04B1_01", "唱错", 5.0, "z6", ["jiu", "ling"], "Jiu beak open, wrong note; Ling on the opposite branch", "啾张嘴唱错；铃在对面枝上", "Jiu's note cracks; the cyan sound ring wobbles and breaks; Ling waits, tail still; silence", "啾的音裂开；青色声波摇晃破碎；铃等着，尾羽不动；静默", "locked"),
             shot("CUT_04B1_02", "铃唱半句", 4.0, "z6", ["ling"], "Ling beak open, singing half a phrase", "铃张嘴，唱半句", "Ling sings two notes and stops mid-breath; beak closes; she looks down", "铃唱两个音，半途停住；喙合上；低头", "macro", "铃：……没关系。"),
-            shot("CUT_04B1_03", "飞走·树冠合拢", 6.0, "z6", ["ling", "hatchling"], "Ling spreading wings, three hatchlings behind", "铃展开双翅，三只幼鸟在身后", "they lift off; petals fall; branches close across the frame; Jiu left alone", "它们起飞；花瓣落下；树枝在画面前合拢；只剩啾", "slow_pull"),
+            shot("CUT_04B1_03", "飞走·树冠合拢", 6.0, "z6", ["ling", "hatchling", "jiu"], "Ling spreading wings, three hatchlings behind", "铃展开双翅，三只幼鸟在身后", "they lift off; petals fall; branches close across the frame; Jiu left alone", "它们起飞；花瓣落下；树枝在画面前合拢；只剩啾", "slow_pull"),
             shot("CUT_04B1_04", "独自站着", 4.0, "z6", ["jiu", "megaphone"], "Jiu alone, megaphone hanging from its neck, red LED", "啾独自站着，喇叭挂在脖子上，红灯亮", "Jiu stands still; wind moves feathers; LED flickers; no music", "啾静止；风吹羽毛；红灯闪烁；无音乐", "locked"),
             shot("CUT_04B1_05", "按下播放", 5.0, "z6", ["jiu", "megaphone"], "Jiu's beak presses play, red LED on", "啾的喙按下播放，红灯亮", "distorted three notes play; cyan rings crackle and fade; Jiu closes its eyes", "失真的三音播放；青色声波噼啪淡出；啾闭眼", "macro", "啾：我录下来了。"),
             shot("CUT_04B1_06", "拉远·河面", 5.0, "z6", ["jiu", "megaphone"], "wide river, Jiu tiny on the branch, megaphone glow", "宽阔河面，啾在枝上很小，喇叭微光", "slow pull-back; river calm; leaves drift; the LED fades", "缓慢拉远；河面平静；叶子漂过；红灯熄灭", "slow_pull", "啾：……可是没有人回答。"),
@@ -457,12 +509,12 @@ CUTSCENES = [
         "summary": "啾用喇叭回放喜鹊的歌，铃发现那不是啾的声音；啸叫惊飞鸟群，铁喙在远处旁观。",
         "shots": [
             shot("CUT_04B2_01", "按下播放", 5.0, "z6", ["jiu", "megaphone"], "Jiu's beak on the megaphone keys, red LED bright", "啾的喙按在喇叭按键上，红灯刺眼", "distorted magpie song blasts; cyan rings glitch; feathers blow; Jiu leans back", "失真的喜鹊歌爆出；青色声波故障闪烁；羽毛被吹动；啾后仰", "locked", note="音效失真、啸叫"),
-            shot("CUT_04B2_02", "铃惊喜", 4.0, "z6", ["ling", "hatchling"], "Ling's head tilts, eyes bright, three hatchlings look up", "铃歪头，眼睛发亮，三只幼鸟抬头", "Ling steps closer, tail lifts, hopeful; Jiu keeps playing", "铃靠近，尾羽抬起，满怀希望；啾继续播放", "locked", "铃：你也会——"),
+            shot("CUT_04B2_02", "铃惊喜", 4.0, "z6", ["ling", "hatchling", "jiu"], "Ling's head tilts, eyes bright, three hatchlings look up", "铃歪头，眼睛发亮，三只幼鸟抬头", "Ling steps closer, tail lifts, hopeful; Jiu keeps playing", "铃靠近，尾羽抬起，满怀希望；啾继续播放", "locked", "铃：你也会——"),
             shot("CUT_04B2_03", "发现不对", 3.0, "z6", ["ling"], "Ling frozen, eyes narrowing", "铃僵住，眼睛眯起", "the music cuts; Ling steps back; crest lowers; hatchlings stop", "音乐骤停；铃后退半步；冠羽落下；幼鸟停住", "macro", "铃：……这不是你的声音。"),
             shot("CUT_04B2_04", "推到最大", 4.0, "z6", ["jiu", "megaphone"], "Jiu turning the volume dial to max, LED blinding", "啾把音量旋钮推到最大，红灯刺眼", "feedback screech; screen shakes; cyan rings shatter; leaves blast; no gore", "啸叫；画面抖动；青色声波碎裂；叶子被吹飞；无血腥", "handheld"),
-            shot("CUT_04B2_05", "幼鸟惊飞", 5.0, "z6", ["hatchling", "ling"], "hatchlings burst into flight, Ling pushed back by the air", "幼鸟猛地起飞，铃被气浪推得后退", "feathers and leaves scatter; Ling struggles and flies away; Jiu small in the foreground", "羽毛和叶子散开；铃挣扎着飞走；啾在前景显得很小", "handheld", "铃：——走。"),
+            shot("CUT_04B2_05", "幼鸟惊飞", 5.0, "z6", ["hatchling", "ling", "jiu"], "hatchlings burst into flight, Ling pushed back by the air", "幼鸟猛地起飞，铃被气浪推得后退", "feathers and leaves scatter; Ling struggles and flies away; Jiu small in the foreground", "羽毛和叶子散开；铃挣扎着飞走；啾在前景显得很小", "handheld", "铃：——走。"),
             shot("CUT_04B2_06", "空枝", 5.0, "z6", ["jiu"], "empty branch, falling leaves, megaphone static glow", "空枝，落叶，喇叭的静电微光", "leaves settle; the LED flickers; silence; Jiu alone", "叶子落定；红灯闪烁；静默；只剩啾", "slow_pull"),
-            shot("CUT_04B2_07", "铁喙旁观", 4.0, "z4", ["ironbeak"], "Ironbeak silhouette on a distant branch, red eye", "铁喙在远处枝上的剪影，红眼", "Ironbeak watches, does not move, one slow blink; the red eye reflects static", "铁喙看着，不动，缓慢眨一次眼；红眼映出静电光", "macro", note="远处旁观，不是嘲讽"),
+            shot("CUT_04B2_07", "铁喙旁观", 4.0, "z6", ["ironbeak"], "Ironbeak silhouette on a distant branch at the edge of the grove, red eye", "铁喙在鹊林边缘远处枝上的剪影，红眼", "Ironbeak watches, does not move, one slow blink; the red eye reflects static", "铁喙看着，不动，缓慢眨一次眼；红眼映出静电光", "macro", note="远处旁观，不是嘲讽"),
             shot("CUT_04B2_08", "断电", 5.0, "z6", ["jiu", "megaphone"], "Jiu on the branch, megaphone still blaring, feathers blown", "啾在枝上，喇叭还在响，羽毛被吹乱", "static continues for 3 seconds; the LED dies; Jiu's shoulders drop; no music", "静电持续 3 秒；红灯熄灭；啾的肩膀垮下；无音乐", "locked"),
             shot("CUT_04B2_09", "黑场·标题", 0.0, "black", [], "black frame with title", "黑场标题", "do not generate", "不生成", "locked", skip=True),
         ],
@@ -483,6 +535,27 @@ def sprite_prompt(s: dict, lang: str) -> str:
     loop = ("seamless loop, first and last frame match" if s["loop"]
             else "one-shot, no loop") if lang == "en" else (
         "无缝循环，首尾帧衔接" if s["loop"] else "一次性，不循环")
+    return join_parts(style, spec, subject, action, loop)
+
+
+def loop_prompt(l: dict, lang: str) -> str:
+    style = STYLE_A_EN if lang == "en" else STYLE_A_ZH
+    subject = l["subject_en"] if lang == "en" else l["subject_zh"]
+    action = l["action_en"] if lang == "en" else l["action_zh"]
+    if l["kind"] == "video":
+        if lang == "en":
+            spec = (f"seamless {l['seconds']}-second video loop, {l['size']}, 24fps, "
+                    "locked camera, no cuts, no text, no logo")
+            loop = "seamless loop, first and last frame match"
+        else:
+            spec = (f"{l['seconds']} 秒无缝视频循环，{l['size']}，24fps，"
+                    "固定机位，不切镜，无文字、无 logo")
+            loop = "无缝循环，首尾帧衔接"
+    else:
+        spec = (SPRITE_SPEC_EN if lang == "en" else SPRITE_SPEC_ZH).format(
+            frames=l["frames"], size=l["size"])
+        loop = ("one-shot, no loop" if lang == "en" else "一次性，不循环") if not l["loop"] else (
+            "seamless loop, first and last frame match" if lang == "en" else "无缝循环，首尾帧衔接")
     return join_parts(style, spec, subject, action, loop)
 
 
@@ -524,6 +597,13 @@ def build_json() -> dict:
             "prompt_en": sprite_prompt(s, "en"),
             "prompt_zh": sprite_prompt(s, "zh"),
         })
+    loop_out = []
+    for l in LOOPS:
+        loop_out.append({
+            **l,
+            "prompt_en": loop_prompt(l, "en"),
+            "prompt_zh": loop_prompt(l, "zh"),
+        })
     cuts_out = []
     for c in CUTSCENES:
         shots = []
@@ -556,6 +636,7 @@ def build_json() -> dict:
                      "video_en": NEG_EN, "video_zh": NEG_ZH},
         "sprite_spec": {"en": SPRITE_SPEC_EN, "zh": SPRITE_SPEC_ZH},
         "sprite_animations": sprite_out,
+        "environment_loops": loop_out,
         "cutscenes": cuts_out,
     }
 
@@ -655,7 +736,7 @@ def build_full_md(data: dict) -> str:
     add("|---|---|---|")
     add("| 画幅 | 16:9，1280×720 或 1920×1080 | 单帧 32×32 / 48×72 / 64×64 |")
     add("| 帧率 | 24 fps | 4–12 fps，按动作表 |")
-    add("| 单段长度 | 生成 5 s，按分镜裁到 1–11.43 s | 2–4 帧循环 / 3 帧一次性 |")
+    add("| 单段长度 | 生成 5–10 s，按分镜裁到 1–8 s | 2–4 帧循环 / 3 帧一次性 |")
     add("| 背景 | 场景内生成，保持镜头锁定 | 透明背景（RGBA） |")
     add("| 锚点 | 角色在画面内 | 脚底中心 / 中心 |")
     add("| 文字 | 不生成，后期加 | 不生成 |")
@@ -678,6 +759,8 @@ def build_full_md(data: dict) -> str:
     add("```text")
     add(SPRITE_SPEC_ZH)
     add("```")
+    add("")
+    add("> 如果工具画不准横条网格：把 `sprite sheet strip` 改成 `single full-body key pose, transparent background`，固定 seed / 参考图逐帧生成，再在 Aseprite 里拼条。")
     add("")
     add("### 3.2 动作表")
     add("")
@@ -704,6 +787,28 @@ def build_full_md(data: dict) -> str:
         add("")
         add("```text")
         add(sprite_prompt(s, "zh"))
+        add("```")
+        add("")
+    add("### 3.4 环境/机关循环（可选）")
+    add("")
+    add("| id | 类型 | 尺寸 | 帧/秒 | 循环 | 用途 |")
+    add("|---|---|---|---:|---|---|")
+    for l in LOOPS:
+        add(f"| `{l['id']}` | {l['kind']} | {l['size']} | {l.get('frames', l.get('seconds'))} | {'是' if l['loop'] else '否'} | {l['note']} |")
+    add("")
+    for l in LOOPS:
+        add(f"#### `{l['id']}`")
+        add("")
+        add("**EN**")
+        add("")
+        add("```text")
+        add(loop_prompt(l, "en"))
+        add("```")
+        add("")
+        add("**中文**")
+        add("")
+        add("```text")
+        add(loop_prompt(l, "zh"))
         add("```")
         add("")
     add("## 4. 过场与结局")
@@ -886,7 +991,7 @@ def build_guide_md(data: dict) -> str:
     add("|---|---|---|")
     add("| 画幅 | 16:9，1280×720 或 1920×1080 | 单帧 32×32 / 48×72 / 64×64 |")
     add("| 帧率 | 24 fps | 4–12 fps，按动作表 |")
-    add("| 单段长度 | 5–10 s，按分镜裁到 1–11.43 s | 2–4 帧循环 / 3 帧一次性 |")
+    add("| 单段长度 | 5–10 s，按分镜裁到 1–8 s | 2–4 帧循环 / 3 帧一次性 |")
     add("| 背景 | 场景内生成，镜头锁定 | 透明背景 RGBA |")
     add("| 锚点 | 角色在画面内 | 脚底中心 / 中心 |")
     add("| 文字/声音 | 不生成，后期加 | 不生成 |")
@@ -906,6 +1011,8 @@ def build_guide_md(data: dict) -> str:
     add("```text")
     add(SPRITE_SPEC_ZH)
     add("```")
+    add("")
+    add("> 如果工具画不准横条网格：把 `sprite sheet strip` 改成 `single full-body key pose, transparent background`，固定 seed / 参考图逐帧生成，再在 Aseprite 里拼条。")
     add("")
     add("### 3.2 动作表")
     add("")
@@ -934,6 +1041,31 @@ def build_guide_md(data: dict) -> str:
         add("")
     add("其余 20 个序列帧的完整 prompt 在 [`full_prompts.md`](../../../prompts/animation/full_prompts.md) 的 §3.3。")
     add("")
+    add("### 3.4 环境/机关循环（可选）")
+    add("")
+    add("| id | 类型 | 尺寸 | 帧/秒 | 循环 | 用途 |")
+    add("|---|---|---|---:|---|---|")
+    for l in LOOPS:
+        add(f"| `{l['id']}` | {l['kind']} | {l['size']} | {l.get('frames', l.get('seconds'))} | {'是' if l['loop'] else '否'} | {l['note']} |")
+    add("")
+    add("两个完整示例；其余 4 个完整 prompt 在 [`full_prompts.md`](../../../prompts/animation/full_prompts.md) 的 §3.4。")
+    add("")
+    for key in ["ui_menu_bg_loop", "prop_ferry_stone_glow"]:
+        l = next(x for x in LOOPS if x["id"] == key)
+        add(f"#### `{l['id']}`")
+        add("")
+        add("**EN**")
+        add("")
+        add("```text")
+        add(loop_prompt(l, "en"))
+        add("```")
+        add("")
+        add("**中文**")
+        add("")
+        add("```text")
+        add(loop_prompt(l, "zh"))
+        add("```")
+        add("")
     add("## 4. 过场与结局分镜")
     add("")
     add("> 表格里的“首帧/动作”是中文摘要；完整中英 prompt 在 `full_prompts.md` 对应镜头下。")
@@ -955,7 +1087,7 @@ def build_guide_md(data: dict) -> str:
                 dur += f"（生成 {s['gen_s']:g}s）"
             tail = s["dialogue"] or ""
             if s["note"]:
-                tail = (tail + "；" if tail else "") + s["note"]
+                tail = (tail + "<br>" if tail else "") + s["note"]
             add(f"| `{s['id']}` | {dur} | {s['first_zh']} | {s['action_zh']} | {tail} |")
         add("")
     add("## 5. 五个关键镜头的完整 prompt")

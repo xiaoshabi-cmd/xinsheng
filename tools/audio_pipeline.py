@@ -272,7 +272,6 @@ MAGPIE_CALLS = [
 MAGPIE_PITCH = [1.10, 1.00, 0.94, 0.89, 0.95, 1.00, 1.06, 1.12, 1.18, 1.12, 0.84]
 CHIME_PITCH = [1.00, 1.12, 1.26, 1.50, 1.34, 1.26, 1.12, 1.00, 1.26, 1.50, 1.00]
 BEATS = [1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3]
-BEAT_S = 60.0 / 84.0
 
 
 def src(meta: dict, sid: int) -> np.ndarray:
@@ -299,12 +298,14 @@ def chime_note(meta: dict, i: int, dur: float, gain: float = 0.28) -> np.ndarray
     return x
 
 
-def magpie_phrase(meta: dict, notes: int, total: float, loop: bool = False) -> np.ndarray:
-    starts = np.cumsum([0] + [BEATS[i] * BEAT_S for i in range(notes - 1)])
+def magpie_phrase(meta: dict, notes: int, total: float, loop: bool = False,
+                  bpm: float = 84.0) -> np.ndarray:
+    beat_s = 60.0 / bpm
+    starts = np.cumsum([0] + [BEATS[i] * beat_s for i in range(notes - 1)])
     events: list[tuple[float, np.ndarray]] = []
     for i in range(notes):
         st = float(starts[i])
-        note_dur = BEATS[i] * BEAT_S
+        note_dur = BEATS[i] * beat_s
         # 2 拍/3 拍的音用更长的铃尾，1 拍用短铃
         c_dur = min(note_dur + 0.35, 2.3) if BEATS[i] > 1 else 0.42
         events.append((st, call_note(meta, i, note_dur + 0.06)))
@@ -697,9 +698,9 @@ TARGETS: list[dict] = [
     {"id": "amb_insects", "file": "amb/amb_insects.wav", "dur": 8.0, "loop": True, "fn": build_insects, "sources": [746366]},
     {"id": "amb_cave", "file": "amb/amb_cave.wav", "dur": 6.0, "loop": True, "fn": build_cave, "sources": [607071]},
     {"id": "magpie_3notes", "file": "amb/magpie_3notes.wav", "dur": 4.0, "loop": True, "fn": lambda m: magpie_phrase(m, 3, 4.0, True), "sources": [689398, 398661, 707267]},
-    {"id": "magpie_r1", "file": "amb/magpie_r1.wav", "dur": 4.3, "loop": False, "fn": lambda m: magpie_phrase(m, 3, 4.3, False), "sources": [689398, 398661, 707267]},
-    {"id": "magpie_r2", "file": "amb/magpie_r2.wav", "dur": 7.7, "loop": False, "fn": lambda m: magpie_phrase(m, 6, 7.7, False), "sources": [689398, 398661, 707267]},
-    {"id": "magpie_loop11", "file": "amb/magpie_loop11.wav", "dur": 11.43, "loop": False, "fn": lambda m: magpie_phrase(m, 11, 11.43, False), "sources": [689398, 398661, 707267]},
+    {"id": "magpie_r1", "file": "amb/magpie_r1.wav", "dur": 1.30, "loop": False, "fn": lambda m: magpie_phrase(m, 3, 1.30, False, 252.0), "sources": [689398, 398661, 707267]},
+    {"id": "magpie_r2", "file": "amb/magpie_r2.wav", "dur": 2.23, "loop": False, "fn": lambda m: magpie_phrase(m, 6, 2.23, False, 252.0), "sources": [689398, 398661, 707267]},
+    {"id": "magpie_loop11", "file": "amb/magpie_loop11.wav", "dur": 3.86, "loop": False, "fn": lambda m: magpie_phrase(m, 11, 3.86, False, 252.0), "sources": [689398, 398661, 707267]},
     {"id": "bgm_title", "file": "bgm/bgm_title.wav", "dur": 60.0, "loop": True, "fn": build_title, "sources": [215767]},
     {"id": "bgm_ending_good", "file": "bgm/bgm_ending_good.wav", "dur": 45.0, "loop": False, "fn": build_ending_good, "sources": [596510]},
     {"id": "bgm_ending_bad", "file": "bgm/bgm_ending_bad.wav", "dur": 40.0, "loop": False, "fn": build_ending_bad, "sources": [689901]},

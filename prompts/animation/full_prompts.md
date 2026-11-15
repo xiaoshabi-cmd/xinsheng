@@ -105,7 +105,7 @@ redesign, different character, extra limbs, extra wings, human hands, clothing, 
 |---|---|---|
 | 画幅 | 16:9，1280×720 或 1920×1080 | 单帧 32×32 / 48×72 / 64×64 |
 | 帧率 | 24 fps | 4–12 fps，按动作表 |
-| 单段长度 | 生成 5 s，按分镜裁到 1–11.43 s | 2–4 帧循环 / 3 帧一次性 |
+| 单段长度 | 生成 5–10 s，按分镜裁到 1–8 s | 2–4 帧循环 / 3 帧一次性 |
 | 背景 | 场景内生成，保持镜头锁定 | 透明背景（RGBA） |
 | 锚点 | 角色在画面内 | 脚底中心 / 中心 |
 | 文字 | 不生成，后期加 | 不生成 |
@@ -128,6 +128,8 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 ```text
 精灵表横条，{frames} 帧从左到右，每帧 {size} 像素，透明背景，底部中心锚点，帧间比例一致，无阴影、无文字、无 UI、无边框
 ```
+
+> 如果工具画不准横条网格：把 `sprite sheet strip` 改成 `single full-body key pose, transparent background`，固定 seed / 参考图逐帧生成，再在 Aseprite 里拼条。
 
 ### 3.2 动作表
 
@@ -243,6 +245,101 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 ```text
 16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 精灵表横条，3 帧从左到右，每帧 64x64 像素，透明背景，底部中心锚点，帧间比例一致，无阴影、无文字、无 UI、无边框, 一朵风格化五瓣回声花，机关绿花心，几何花瓣, 绽放一次性：闭合、半开、全开并带一圈柔和机关绿光环；无文字、不要粒子堆砌, 一次性，不循环
+```
+
+### 3.4 环境/机关循环（可选）
+
+| id | 类型 | 尺寸 | 帧/秒 | 循环 | 用途 |
+|---|---|---|---:|---|---|
+| `ui_menu_bg_loop` | video | 1280x720 | 8 | 是 | 主菜单背景；极慢，不能抢标题 |
+| `env_river_loop` | video | 200x800 | 4 | 是 | Z5 右侧河面；可平铺 |
+| `env_rain_loop` | video | 1280x720 | 4 | 是 | Z1/过场雨层；透明背景 |
+| `prop_ferry_stone_glow` | sprite | 80x80 | 3 | 否 | P7 渡口石；也可代码叠加发光 |
+| `prop_vine_retract` | sprite | 60x640 | 3 | 否 | Z1 藤蔓门；代码也有 tween |
+| `prop_bridge_grow` | sprite | 700x48 | 3 | 否 | Z5 藤桥；代码用 scale.x，可用可不用 |
+
+#### `ui_menu_bg_loop`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, seamless 8-second video loop, 1280x720, 24fps, locked camera, no cuts, no text, no logo, near-black river surface at night, faint cyan ripple lines, slow mist, no character, seamless 8-second loop: ripples drift slowly, mist crawls, one faint reflection pulses; locked camera; no text, no logo, seamless loop, first and last frame match
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 8 秒无缝视频循环，1280x720，24fps，固定机位，不切镜，无文字、无 logo, 夜晚近黑的河面，淡淡青色涟漪线，缓慢薄雾，无角色, 8 秒无缝循环：涟漪缓慢漂移，薄雾爬行，一道淡淡倒影脉冲；固定机位；无文字、无 logo, 无缝循环，首尾帧衔接
+```
+
+#### `env_river_loop`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, seamless 4-second video loop, 200x800, 24fps, locked camera, no cuts, no text, no logo, vertical river band, dark cyan water, slow surface highlights drifting downward, no character, seamless 4-second loop: highlights drift down, small ripples cross the band, no splash, no text, seamless loop, first and last frame match
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 4 秒无缝视频循环，200x800，24fps，固定机位，不切镜，无文字、无 logo, 竖向河水带，深青色水面，缓慢向下漂移的高光，无角色, 4 秒无缝循环：高光向下漂移，小涟漪横穿水带，无溅水、无文字, 无缝循环，首尾帧衔接
+```
+
+#### `env_rain_loop`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, seamless 4-second video loop, 1280x720, 24fps, locked camera, no cuts, no text, no logo, transparent overlay of thin diagonal rain streaks, occasional tiny droplet splash, no character, seamless 4-second loop: rain falls steadily, one droplet splashes on a leaf, no thunder, no text, seamless loop, first and last frame match
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 4 秒无缝视频循环，1280x720，24fps，固定机位，不切镜，无文字、无 logo, 透明叠加层，细斜雨丝，偶尔有小水滴溅开，无角色, 4 秒无缝循环：雨稳定落下，一滴水打在叶上溅开，无雷、无文字, 无缝循环，首尾帧衔接
+```
+
+#### `prop_ferry_stone_glow`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, sprite sheet strip, 3 frames left to right, each frame 80x80 pixels, transparent background, bottom-center anchor, consistent scale between frames, no shadow, no text, no UI, no frame border, a square ferry stone with three carved marks, slate gray, simple geometric, three-frame activation: marks light one by one in cyan and mint, soft glow spreads, stone stays still; transparent background, no text, one-shot, no loop
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 精灵表横条，3 帧从左到右，每帧 80x80 像素，透明背景，底部中心锚点，帧间比例一致，无阴影、无文字、无 UI、无边框, 方形渡口石，三道刻痕，石板灰，几何造型, 三帧激活：三道刻痕依次亮起青与机关绿，柔光扩散，石头不动；透明背景、无文字, 一次性，不循环
+```
+
+#### `prop_vine_retract`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, sprite sheet strip, 3 frames left to right, each frame 60x640 pixels, transparent background, bottom-center anchor, consistent scale between frames, no shadow, no text, no UI, no frame border, a thick vertical vine gate, bark brown and moss green, three hanging strands, three-frame retract: strands pull upward in sequence, leaves tremble, small dust falls; transparent background, no text, one-shot, no loop
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 精灵表横条，3 帧从左到右，每帧 60x640 像素，透明背景，底部中心锚点，帧间比例一致，无阴影、无文字、无 UI、无边框, 厚重的竖向藤蔓门，湿木棕与苔绿，三股垂下的藤条, 三帧收缩：藤条依次向上收，叶子颤动，落下少量尘土；透明背景、无文字, 一次性，不循环
+```
+
+#### `prop_bridge_grow`
+
+**EN**
+
+```text
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, sprite sheet strip, 3 frames left to right, each frame 700x48 pixels, transparent background, bottom-center anchor, consistent scale between frames, no shadow, no text, no UI, no frame border, a horizontal vine bridge made of planks and fibers, bark brown, left-to-right growth, three-frame growth: planks extend left to right, fibers tighten, leaves shake; transparent background, no text, one-shot, no loop
+```
+
+**中文**
+
+```text
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印, 精灵表横条，3 帧从左到右，每帧 700x48 像素，透明背景，底部中心锚点，帧间比例一致，无阴影、无文字、无 UI、无边框, 木板与纤维组成的横向藤桥，湿木棕，从左向右生长, 三帧生长：木板从左向右延伸，纤维绷紧，叶子抖动；透明背景、无文字, 一次性，不循环
 ```
 
 ## 4. 过场与结局
@@ -698,10 +795,10 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
 
-#### CUT_03_03 · 铃唱 11 音（11.4s）
+#### CUT_03_03 · 铃唱 11 音（3.9s）
 
 - 场景：`z6` · 角色：ling, hatchling · 镜头：`slow_push`
-- 备注：声音用 magpie_loop11；若工具上限 5s，生成 5s 歌唱循环并重复到 11.43s
+- 备注：声音用 magpie_loop11；252 BPM，一循环约 3.81s；生成 5s 剪到 3.86s；不要慢动作
 
 **首帧 EN**
 
@@ -718,13 +815,13 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling sings the full 11-note phrase; throat pulses; long tail lifts; cyan and pink note petals drift; hatchlings peek; one continuous shot, very slow 5% push-in, no shake, no zoom snap, one continuous shot, 24fps, 10 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling sings the full 11-note phrase at a fast, light tempo; throat pulses quickly; long tail lifts; cyan and pink note petals drift; hatchlings peek; no slow motion, very slow 5% push-in, no shake, no zoom snap, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃唱完整 11 音；喉部脉冲；长尾抬起；青粉音波花瓣飘动；幼鸟探头；一镜到底, 极慢 5% 推近，不抖，不突然变焦, 一镜到底，24fps，10 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃以快速、轻巧的节奏唱完整 11 音；喉部快速脉冲；长尾抬起；青粉音波花瓣飘动；幼鸟探头；不要慢动作, 极慢 5% 推近，不抖，不突然变焦, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
@@ -861,31 +958,31 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 #### CUT_04A_03 · 铃侧头（3.0s）
 
-- 场景：`z6` · 角色：ling · 镜头：`locked`
+- 场景：`z6` · 角色：ling, jiu · 镜头：`locked`
 - 台词：铃：那就唱吧。
 
 **首帧 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Ling tilts her head, beak slightly open, static first frame, no motion, no text, no subtitles
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, Ling tilts her head, beak slightly open, static first frame, no motion, no text, no subtitles
 ```
 
 **首帧 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 铃歪头，喙微张, 静态首帧，无运动、无文字、无字幕
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 铃歪头，喙微张, 静态首帧，无运动、无文字、无字幕
 ```
 
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Ling chirps a soft short note; tail flicks; eyes soften; Jiu looks up, locked-off camera, no pan, no zoom, no shake, character centered in frame, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, Ling chirps a soft short note; tail flicks; eyes soften; Jiu looks up, locked-off camera, no pan, no zoom, no shake, character centered in frame, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 铃轻声短鸣；尾羽一弹；眼神变柔；啾抬头, 固定机位，不摇镜、不推拉、不抖，角色保持在画面中心, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 铃轻声短鸣；尾羽一弹；眼神变柔；啾抬头, 固定机位，不摇镜、不推拉、不抖，角色保持在画面中心, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
@@ -1089,30 +1186,30 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 #### CUT_04B1_03 · 飞走·树冠合拢（6.0s）
 
-- 场景：`z6` · 角色：ling, hatchling · 镜头：`slow_pull`
+- 场景：`z6` · 角色：ling, hatchling, jiu · 镜头：`slow_pull`
 
 **首帧 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling spreading wings, three hatchlings behind, static first frame, no motion, no text, no subtitles
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, Ling spreading wings, three hatchlings behind, static first frame, no motion, no text, no subtitles
 ```
 
 **首帧 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃展开双翅，三只幼鸟在身后, 静态首帧，无运动、无文字、无字幕
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 铃展开双翅，三只幼鸟在身后, 静态首帧，无运动、无文字、无字幕
 ```
 
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, they lift off; petals fall; branches close across the frame; Jiu left alone, slow 10% pull-back, no shake, reveal more of the environment, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, they lift off; petals fall; branches close across the frame; Jiu left alone, slow 10% pull-back, no shake, reveal more of the environment, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 它们起飞；花瓣落下；树枝在画面前合拢；只剩啾, 缓慢 10% 拉远，不抖，逐渐露出更多环境, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 它们起飞；花瓣落下；树枝在画面前合拢；只剩啾, 缓慢 10% 拉远，不抖，逐渐露出更多环境, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
@@ -1250,31 +1347,31 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 #### CUT_04B2_02 · 铃惊喜（4.0s）
 
-- 场景：`z6` · 角色：ling, hatchling · 镜头：`locked`
+- 场景：`z6` · 角色：ling, hatchling, jiu · 镜头：`locked`
 - 台词：铃：你也会——
 
 **首帧 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling's head tilts, eyes bright, three hatchlings look up, static first frame, no motion, no text, no subtitles
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, Ling's head tilts, eyes bright, three hatchlings look up, static first frame, no motion, no text, no subtitles
 ```
 
 **首帧 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃歪头，眼睛发亮，三只幼鸟抬头, 静态首帧，无运动、无文字、无字幕
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 铃歪头，眼睛发亮，三只幼鸟抬头, 静态首帧，无运动、无文字、无字幕
 ```
 
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling steps closer, tail lifts, hopeful; Jiu keeps playing, locked-off camera, no pan, no zoom, no shake, character centered in frame, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, Ling steps closer, tail lifts, hopeful; Jiu keeps playing, locked-off camera, no pan, no zoom, no shake, character centered in frame, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃靠近，尾羽抬起，满怀希望；啾继续播放, 固定机位，不摇镜、不推拉、不抖，角色保持在画面中心, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 铃靠近，尾羽抬起，满怀希望；啾继续播放, 固定机位，不摇镜、不推拉、不抖，角色保持在画面中心, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
@@ -1342,31 +1439,31 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 #### CUT_04B2_05 · 幼鸟惊飞（5.0s）
 
-- 场景：`z6` · 角色：hatchling, ling · 镜头：`handheld`
+- 场景：`z6` · 角色：hatchling, ling, jiu · 镜头：`handheld`
 - 台词：铃：——走。
 
 **首帧 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, hatchlings burst into flight, Ling pushed back by the air, static first frame, no motion, no text, no subtitles
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, hatchlings burst into flight, Ling pushed back by the air, static first frame, no motion, no text, no subtitles
 ```
 
 **首帧 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 幼鸟猛地起飞，铃被气浪推得后退, 静态首帧，无运动、无文字、无字幕
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 幼鸟猛地起飞，铃被气浪推得后退, 静态首帧，无运动、无文字、无字幕
 ```
 
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, feathers and leaves scatter; Ling struggles and flies away; Jiu small in the foreground, subtle handheld shake, 3px maximum, impact only, no chaotic camera, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, three tiny fluffy magpie chicks, pale pink-gray, round bodies, short tails, small dark eyes (not anime), side view, no extra limbs, no clothing, Ling, an elegant Eurasian magpie, deep blue-black head and back, clean white chest and belly, three long tail feathers with faint pink iridescence, small silver bell-like eye highlight, side view, no extra limbs, no clothing, Jiu, a tiny round great-tit chick, butter-yellow body with cream belly, black bead eye, small triangular rose-pink beak, one left wing permanently drooping lower than the right (injured), tiny dark feet, side view facing right, simple readable silhouette, no extra limbs, no clothing, feathers and leaves scatter; Ling struggles and flies away; Jiu small in the foreground, subtle handheld shake, 3px maximum, impact only, no chaotic camera, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 羽毛和叶子散开；铃挣扎着飞走；啾在前景显得很小, 轻微手持抖动，最多 3px，只在冲击时出现，不混乱, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 三只毛茸茸的小喜鹊幼鸟，淡粉灰、圆身体、短尾，小黑眼（不要动漫大眼），侧视，无多余肢体、无衣服, 铃，一只优雅的喜鹊，深蓝黑头背、干净白胸白腹、三根带淡粉虹彩的长尾羽、眼部一点银色铃铛般高光，侧视，无多余肢体、无衣服, 啾，一只圆滚滚的小山雀，奶油黄身体、浅色肚皮、黑色豆眼、粉玫瑰色三角喙，左翅因受伤永久比右翅低垂，深色小脚，右侧视，轮廓简单可读，无多余肢体、无衣服, 羽毛和叶子散开；铃挣扎着飞走；啾在前景显得很小, 轻微手持抖动，最多 3px，只在冲击时出现，不混乱, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
@@ -1403,31 +1500,31 @@ sprite sheet strip, {frames} frames left to right, each frame {size} pixels, tra
 
 #### CUT_04B2_07 · 铁喙旁观（4.0s）
 
-- 场景：`z4` · 角色：ironbeak · 镜头：`macro`
+- 场景：`z6` · 角色：ironbeak · 镜头：`macro`
 - 备注：远处旁观，不是嘲讽
 
 **首帧 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, dead ridge, bare broken branches, gray-green fog, cold desaturated light, no green leaves, distant crow silhouettes, Ironbeak, a heavy slate-gray crow boss, scarred pale beak, glowing red eye, thick brow, ragged neck feathers, much larger than the sentry, side view, no extra limbs, no clothing, Ironbeak silhouette on a distant branch, red eye, static first frame, no motion, no text, no subtitles
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ironbeak, a heavy slate-gray crow boss, scarred pale beak, glowing red eye, thick brow, ragged neck feathers, much larger than the sentry, side view, no extra limbs, no clothing, Ironbeak silhouette on a distant branch at the edge of the grove, red eye, static first frame, no motion, no text, no subtitles
 ```
 
 **首帧 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 枯木岭，光秃断裂的枝干，灰绿雾，冷灰去饱和光，没有绿叶，远处乌鸦剪影, 铁喙，一只沉重的石板灰乌鸦头目，苍白带疤的喙、发红光的眼睛、粗重眉骨、凌乱颈羽，体型明显大于哨鸦，侧视，无多余肢体、无衣服, 铁喙在远处枝上的剪影，红眼, 静态首帧，无运动、无文字、无字幕
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铁喙，一只沉重的石板灰乌鸦头目，苍白带疤的喙、发红光的眼睛、粗重眉骨、凌乱颈羽，体型明显大于哨鸦，侧视，无多余肢体、无衣服, 铁喙在鹊林边缘远处枝上的剪影，红眼, 静态首帧，无运动、无文字、无字幕
 ```
 
 **视频 EN**
 
 ```text
-16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, dead ridge, bare broken branches, gray-green fog, cold desaturated light, no green leaves, distant crow silhouettes, Ironbeak, a heavy slate-gray crow boss, scarred pale beak, glowing red eye, thick brow, ragged neck feathers, much larger than the sentry, side view, no extra limbs, no clothing, Ironbeak watches, does not move, one slow blink; the red eye reflects static, static macro close-up, shallow depth of field, background soft but readable, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
+16-bit pixel art, 2D side view, single-screen stage, 1280x720, muted rainy temperate-forest palette: deep teal #0E1412, moss green #16211E, wet bark #A9835B, butter yellow #F2C14E, dusty magpie pink #E58A9C, river cyan #6FA8DC, mint magic #6FD3A8; crisp 1px dark outline, limited 32-color palette, soft ambient rim light, clean readable silhouettes, stable pixel grid, no anti-aliasing, no blur, no 3D, no photorealism, no text, no watermark, cinematic 16:9 composition, layered foreground/midground/background silhouettes, magpie grove across the river, high canopy platform, soft dawn light, drifting pink petals, river far below, Ironbeak, a heavy slate-gray crow boss, scarred pale beak, glowing red eye, thick brow, ragged neck feathers, much larger than the sentry, side view, no extra limbs, no clothing, Ironbeak watches, does not move, one slow blink; the red eye reflects static, static macro close-up, shallow depth of field, background soft but readable, one continuous shot, 24fps, 5 seconds, no cuts, no camera shake unless specified, no text, no subtitles, no logo
 ```
 
 **视频 中文**
 
 ```text
-16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 枯木岭，光秃断裂的枝干，灰绿雾，冷灰去饱和光，没有绿叶，远处乌鸦剪影, 铁喙，一只沉重的石板灰乌鸦头目，苍白带疤的喙、发红光的眼睛、粗重眉骨、凌乱颈羽，体型明显大于哨鸦，侧视，无多余肢体、无衣服, 铁喙看着，不动，缓慢眨一次眼；红眼映出静电光, 固定微距特写，浅景深，背景柔和但仍可读, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
+16-bit 像素风，2D 侧视，单屏舞台，1280×720，雨林暗青绿配色：深林底 #0E1412、苔绿 #16211E、湿木棕 #A9835B、主角黄 #F2C14E、喜鹊粉 #E58A9C、河水蓝 #6FA8DC、机关绿 #6FD3A8；1px 深色描边，32 色以内，柔和环境光，轮廓清晰，像素网格稳定，无抗锯齿、无模糊、无 3D、无写实、无文字、无水印，电影感 16:9 构图，前中后景分层剪影, 河对岸的鹊林，高高的树冠平台，柔和晨光，飘落的粉色花瓣，下方远处是河, 铁喙，一只沉重的石板灰乌鸦头目，苍白带疤的喙、发红光的眼睛、粗重眉骨、凌乱颈羽，体型明显大于哨鸦，侧视，无多余肢体、无衣服, 铁喙看着，不动，缓慢眨一次眼；红眼映出静电光, 固定微距特写，浅景深，背景柔和但仍可读, 一镜到底，24fps，5 秒，不切镜，除注明外不抖，无文字、无字幕、无 logo
 ```
 
 **Negative**：`redesign, different character, extra limbs, extra wings, human hands, clothing, 3D render, photorealistic, CGI, anime face, huge eyes, text, subtitles, logo, watermark, UI, HUD, camera shake, motion blur, morphing, flicker, duplicated frames, inconsistent scale, slow motion, speed ramp, cuts, scene change, background music, speech, lip-sync, cartoon sound effects, oversaturated colors, neon, gore, blood, horror, photorealistic feathers`
