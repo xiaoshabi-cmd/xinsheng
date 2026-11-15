@@ -51,10 +51,15 @@ func _ready() -> void:
 	_continue_panel.visible = false
 	add_child(_continue_panel)
 
-	# 主题曲
-	var idx := AudioServer.get_bus_index("Music")
-	if idx >= 0:
-		AudioServer.set_bus_volume_db(idx, 0.0)
+	# 主题曲（循环，Music 总线；进地图时由 SceneRouter 淡出）
+	var bgm := AudioStreamPlayer.new()
+	bgm.stream = load("res://resources/audio/bgm/bgm_title.wav")
+	bgm.bus = "Music"
+	if bgm.stream is AudioStreamWAV:
+		(bgm.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+	bgm.play()
+	add_child(bgm)
+	AudioDirector.fade_music(0.0)
 
 func _spacer(h: float) -> Control:
 	var c := Control.new()

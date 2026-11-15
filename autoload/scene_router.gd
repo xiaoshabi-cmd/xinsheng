@@ -70,6 +70,7 @@ func boot_to_main_menu() -> void:
 	_clear_zone()
 	_setup_ui()
 	_show_main_menu()
+	AudioDirector.fade_music(0.0)
 
 func start_new_game() -> void:
 	GameState.reset_run(true)
@@ -96,6 +97,7 @@ func goto_zone(zone_id: StringName, spawn_id: StringName = &"spawn") -> void:
 		GameState.zone_id = zone_id
 		GameState.last_spawn = spawn_id
 		GameState.save_game()
+		AudioDirector.fade_music(-60.0, 0.6)
 		EventBus.zone_entered.emit(zone_id, spawn_id)
 		_fade(0.0, 0.3)
 	)
