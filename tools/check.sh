@@ -4,7 +4,7 @@ set -euo pipefail
 GODOT=${GODOT:-godot}
 export XDG_DATA_HOME="${XDG_DATA_HOME:-/tmp/xs_data}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/xs_cfg}"
-TOTAL=10
+TOTAL=12
 STEP=1
 
 run_step() {
@@ -41,6 +41,14 @@ grep -q "Z5 RECORD OK" /tmp/xs_z5.log || { echo "Z5 FAIL"; exit 1; }
 
 run_step "duet judge" /tmp/xs_duet.log --quit-after 200 res://tests/duet_test.tscn
 grep -q "DUET OK" /tmp/xs_duet.log || { echo "DUET FAIL"; exit 1; }
+
+run_step "megaphone dialogue once" /tmp/xs_mega.log --quit-after 400 res://tests/megaphone_once.tscn
+grep -q "MEGAPHONE OK" /tmp/xs_mega.log || { echo "MEGAPHONE FAIL"; exit 1; }
+
+echo "[$STEP/$TOTAL] font coverage"
+python3 tools/check_font_coverage.py | tee /tmp/xs_font.log
+grep -q "FONT COVERAGE OK" /tmp/xs_font.log || { echo "FONT COVERAGE FAIL"; exit 1; }
+STEP=$((STEP + 1))
 
 echo "[$STEP/$TOTAL] forbidden patterns"
 if grep -rn --include=*.gd -E 'get_node\("\.\./\.\.' scripts/ autoload/; then echo "CROSS-SCENE REF FOUND"; exit 1; fi

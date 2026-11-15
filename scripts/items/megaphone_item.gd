@@ -11,6 +11,9 @@ func _ready() -> void:
 	var tip := Label.new()
 	tip.text = "电喇叭"
 	tip.add_theme_font_size_override("font_size", 12)
+	var f: Font = load("res://resources/fonts/ui_sc.otf")
+	if f:
+		tip.add_theme_font_override("font", f)
 	tip.position = Vector2(-24, 28)
 	add_child(tip)
 
@@ -19,9 +22,12 @@ func get_interact_label() -> String:
 
 func interact(_player: Node) -> void:
 	GameState.equip_megaphone(true)
-	EventBus.dialogue_requested.emit([
-		["啾", "……什么东西。"],
-		["啾", "这也太像它了。"],
-		["啾", "按下去……就会记住？"],
-	])
+	# 每局只播一次：后续捡起/放下不再重复弹对话
+	if not GameState.has_flag(&"megaphone_intro_shown"):
+		GameState.set_flag(&"megaphone_intro_shown")
+		EventBus.dialogue_requested.emit([
+			["啾", "……什么东西。"],
+			["啾", "这也太像它了。"],
+			["啾", "按下去……就会记住？"],
+		])
 	queue_free()

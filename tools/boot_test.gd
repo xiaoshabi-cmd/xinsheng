@@ -35,6 +35,21 @@ func _run() -> void:
 	if SceneRouter.fade_rect.color.a >= 0.1:
 		fails.append("zone_fade_stuck")
 
+	# 全局字体：root 主题必须带 CJK 字体，且房间标签能解析到它
+	var th := get_tree().root.theme
+	if th == null or th.default_font == null:
+		fails.append("no_global_font")
+	else:
+		var lbl: Label = null
+		for n in SceneRouter.current_zone.find_children("*", "Label", true, false):
+			lbl = n
+			break
+		if lbl == null:
+			fails.append("no_zone_label")
+		else:
+			var lf := lbl.get_theme_font("font")
+			if lf == null or not lf.has_char("断".unicode_at(0)):				fails.append("label_font")
+
 	if fails.is_empty():
 		print("BOOT OK")
 	else:

@@ -17,8 +17,16 @@ func _basic_checks() -> Array:
 	if SoundField.last_match(&"DRUM", Vector2.ZERO, 240.0, 0.4, 1.0) == null:
 		fails.append("last_match")
 
-	if load("res://resources/fonts/ui_sc.otf") == null:
+	var font := load("res://resources/fonts/ui_sc.otf") as Font
+	if font == null:
 		fails.append("font")
+	else:
+		var miss := ""
+		for ch in "心声都已变历史●册助挨校逃唧咚第轮回应按住长音":
+			if not font.has_char(ch.unicode_at(0)):
+				miss += ch
+		if miss != "":
+			fails.append("font_missing:" + miss)
 	if load("res://resources/audio/sfx/sfx_drum_peck.wav") == null:
 		fails.append("wav")
 

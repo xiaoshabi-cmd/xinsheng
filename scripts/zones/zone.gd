@@ -119,6 +119,9 @@ func add_label(pos: Vector2, text: String, size := 18, color := Color("#E8F1EC")
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
+	var f: Font = load("res://resources/fonts/ui_sc.otf")
+	if f:
+		l.add_theme_font_override("font", f)
 	l.position = pos
 	add_child(l)
 	return l
