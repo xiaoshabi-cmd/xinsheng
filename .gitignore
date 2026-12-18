@@ -27,3 +27,7 @@ __pycache__/
 *.pck
 *.x86_64
 *.console.exe
+
+# 本地导出产物
+/index.html
+/*.zip
